@@ -1,0 +1,157 @@
+# Talent Yield Practice. Single source of truth for /talent-yield/ on recursive-capitalism.com.
+# HTML is structure only; every string lives here.
+# Fiction throughout: clients, policies, figures and case studies are invented.
+
+title: "Talent Yield Practice - HR as a Revenue Centre"
+description: "The Talent Yield Practice: four solutions that turn an applicant pool into a revenue line and a workforce, without changing a word of your recruitment policy."
+canonical: "https://recursive-capitalism.com/talent-yield/"
+
+nav:
+  brand: "TALENT YIELD"
+  sub: "Practice &nbsp;&middot;&nbsp; Recursive Capitalism, entry 001"
+  links:
+    - {label: "Index", href: "/"}
+    - {label: "The Premise", href: "#premise"}
+    - {label: "Solutions", href: "#solutions"}
+    - {label: "Candidate Review Stage", href: "#crs"}
+    - {label: "Case Studies", href: "#cases"}
+    - {label: "Fees", href: "#pricing"}
+  cta: "Request Yield Assessment"
+
+hero:
+  kicker: "Talent Yield Practice &middot; Evidence-Based Workforce Monetisation"
+  title: ["2,184 Applicants", "Is a Market"]
+  sub: "The Talent Yield Practice offers four solutions that convert an applicant pool into a revenue line and a workforce, without changing a word of your recruitment policy."
+  cta: {label: "See the Solutions", href: "#solutions"}
+  cta2: {label: "Candidate Review Stage", href: "#crs"}
+
+premise:
+  label: "The Premise"
+  title: "There is no reason for HR to remain a cost centre"
+  paragraphs:
+    - "A client receives 2,184 applications for one position. Each application matches the posting. Under the client's Recruitment Policy (RP-4, \"Fair and Thorough Assessment\"), one recruiter conducts 2.6 structured interviews a day. At 240 working days a year the pipeline clears in 3.5 years. The position is budgeted for one."
+    - "The Talent Yield Practice does not regard this as a screening problem. 2,184 qualified adults, assembled voluntarily, at their own expense, around one outcome, is a workforce that has not yet been assigned work, and an audience that has not yet been sold a ticket. The Practice assigns the work and sells the ticket."
+    - "RP-4 is not changed. Only the KPI moves. Time-to-Hire is replaced by Yield-per-Candidate (YPC): Programme revenue plus avoided labour cost, divided by applicants."
+
+solutions:
+  label: "The Offering"
+  title: "Four solutions. Clients typically begin with the second."
+  cells:
+    - {n: "Solution 1", h: "Candidate Yield Programme", p: "A five-day televised Assessment Week for the entire applicant pool, with ten revenue instruments, each tied to a policy the client already has."}
+    - {n: "Solution 2", h: "Candidate Review Stage", p: "For engineering roles. Candidates are assessed by reviewing the client's own unmerged pull requests. Consensus merges the code."}
+    - {n: "Solution 3", h: "Applicant Service Desk", p: "For support and operations roles. The assessment is a shift on the client's ticket queue. Tickets resolved during assessment are counted as resolved."}
+    - {n: "Solution 4", h: "Assessment-as-Sprint", p: "For product, design and analytics roles. Finalists run a two-week sprint on a live roadmap item. The increment belongs to the client."}
+
+cyp:
+  label: "Solution 1"
+  title: "Candidate Yield Programme"
+  paragraphs:
+    - "All applicants are invited to a five-day Assessment Week, in person, in a venue with seating. Stations are derived from the client's Competency Framework: physical and cognitive, scored, eliminated by round, televised. The standard consent form is extended by one clause (Appendix C, \"Broadcast and Derivative Use\")."
+    - "Elimination is public. RP-4 requires that every candidate receives feedback. The Programme delivers it on screen, to all 2,184 at once, a 2,184-fold gain in feedback throughput."
+  table_intro: "Revenue instruments. Each is tied to an existing policy, so that no new approvals are required."
+  head: ["Instrument", "Policy basis", "Mechanism"]
+  rows:
+    - ["Viewing access", "Transparency Policy TR-2 (\"open process\")", "Families and former employers purchase a week pass to the stream."]
+    - ["Outcome markets", "Risk Appetite Statement, s. 4", "Spectators take positions on rounds. Market-making by the pension provider, who already prices the same people."]
+    - ["Station sponsorship", "Procurement Policy PR-9 (\"preferred supplier\")", "One partner per station. The Friday endurance station is reserved for the energy-drink partner under the existing beverage contract."]
+    - ["Salary-band unlock", "Pay Transparency Directive (EU) 2023/970, the Practice's reading", "The band is disclosed to any candidate for a one-time fee. Available to all, which the Practice reads as compliant."]
+    - ["Continuity pass", "Talent Pool Policy TP-1", "A place in the next three Assessment Weeks and a personalised rejection sequence."]
+    - ["Recruiter notes tier", "Candidate Data Access, GDPR Art. 15", "Candidates receive their own notes free, as the law requires. Everyone else's are the product."]
+    - ["Round funding", "Employee Referral Scheme ER-3, extended", "Spectators fund a favourite's next round. Referral bonus payable to the crowd on hire."]
+    - ["Pool transfer", "Talent Pool Policy TP-1, cl. 6 (\"sharing with partners\")", "Eliminated candidates are transferred to partner organisations in lots of 100, under Appendix C."]
+    - ["Additional rounds", "Continuous Improvement Policy CI-1", "Where the panel cannot decide, a further round is scheduled and ticketed. The panel is incentivised on rounds."]
+    - ["Wellbeing partner", "Wellbeing Policy WB-2", "A pharmaceutical partner sponsors the Thursday session, the one after the eliminations."]
+
+crs:
+  label: "Solution 2 &middot; Engineering roles"
+  title: "Candidate Review Stage"
+  sub: "Engineering candidates are not assessed on a whiteboard. They are assessed on the client's own backlog."
+  stages:
+    - {n: "Mechanism", h: "The backlog is the test", p: "Every unmerged pull request older than the client's Review SLA (Engineering Policy EP-7, \"no PR waits more than 48 hours\") is sliced into review units of 80 to 200 changed lines. Each unit is anonymised: author, branch, ticket and file paths are replaced by tokens. Candidates approve or request changes, and justify in writing. The panel scores the review against a rubric. The panel does not read the code."}
+    - {n: "Reconciliation", h: "Consensus merges", p: "Each unit is served to seven candidates. Five approvals merge the unit. Three requests for changes return it to the author with the candidates' comments attached, de-duplicated and ranked by candidate score. Units without a result are served to seven more. EP-7 records the result as \"peer review, extended pool\"."}
+    - {n: "Integration", h: "A pipeline stage", p: "CRS ships as a stage, candidate-review, installed between tests and merge. It opens the units to the applicant pool, blocks until consensus and writes the result back as an approval from the service account talent-yield-bot. The pool is replenished by every new posting."}
+  note: "The stage scales with hiring demand, which the Practice notes is counter-cyclical to engineering capacity: the fewer engineers a client has, the more applicants review its code."
+  gets_title: "What the client receives"
+  gets:
+    - "Review SLA compliance restored without adding reviewers."
+    - "Pull-request merge rate up, measured at the stage."
+    - "A technical assessment with zero authoring cost, refreshed daily by the client's own developers."
+    - "A score per candidate that reflects the client's actual codebase rather than a generic exercise."
+  candidate: "What the candidate receives: exposure to production code before day one. The posting describes this as \"a realistic job preview\"."
+
+asd:
+  label: "Solution 3 &middot; Support and operations roles"
+  title: "Applicant Service Desk"
+  paragraphs:
+    - "The assessment is a shift. Candidates are issued a temporary login to the client's ticket queue, restricted to tier-one tickets, and assessed on resolution rate, tone and adherence to the knowledge base. Tickets resolved during assessment are counted as resolved."
+    - "Policy basis: Customer Service Standard CS-3 (\"first response within four hours\") and the work-trial clause in the client's agency contract. The Practice supplies the login provisioning and the scoring. The queue is the client's."
+    - "Candidates who are not hired are thanked by the customer-satisfaction survey, which goes to the ticket, not to the agent."
+
+aas:
+  label: "Solution 4 &middot; Product, design and analytics roles"
+  title: "Assessment-as-Sprint"
+  paragraphs:
+    - "Finalists are placed in a two-week sprint on a live roadmap item under the client's Agile Policy. The sprint is planned, run and retrospected by the candidates. The client supplies the product owner. The shipped increment belongs to the client under Appendix C."
+    - "One finalist is hired at the retrospective. The other finalists receive the retrospective."
+    - "The Practice recommends Assessment-as-Sprint for roadmap items that have been de-prioritised twice. Those items carry no delivery expectation, so any shipped increment is upside."
+
+cases:
+  label: "Case Studies"
+  title: "Three engagements"
+  sub: "The Practice does not disclose clients. Engagements are identified by the kind of institution."
+  items:
+    - n: "Solution 2"
+      h: "A regional bank, Baltic coast"
+      p: "1,120 applicants for one senior backend role. 214 unmerged pull requests older than the SLA at engagement start. After six weeks: SLA backlog zero, merge rate up 61 percent, one hire. The hired engineer's first task was a change that had been merged by consensus in week two. The client reports this as immediate productivity. Three candidates asked during assessment whether the code was real. The posting now says \"realistic\"."
+    - n: "Solutions 1 and 2"
+      h: "A logistics software house, Lower Silesia"
+      p: "2,184 applicants, one position. Assessment Week held in a sports hall under the existing venue contract. Yield-per-Candidate after the first quarter covered the hired engineer's salary for 14 months. The client left the second requisition open under RP-4 and ran a second Week. The engineer hired in the first quarter resigned in the second, citing the review queue, and re-entered the pool in the third as a candidate."
+    - n: "Solutions 1, 3 and 4"
+      h: "A public broadcaster"
+      p: "640 applicants across four roles. The Assessment Week was carried on the broadcaster's own channel under its commitment to content of public value. Solution 3 cleared the complaints queue in nine days. Solution 4 shipped the mobile app redesign that had been on the roadmap for three years. The broadcaster hired none of the finalists, citing a hiring freeze, and has scheduled the Week annually."
+
+plan:
+  label: "Twelve-Month Plan"
+  title: "From requisition to listing"
+  head: ["Quarter", "Milestone"]
+  rows:
+    - ["Q1", "First Assessment Week. Yield-per-Candidate established. The position is filled on day five, as required."]
+    - ["Q2", "Review finds that filling the position closed the Programme's best quarter. The next posting is left open by design. RP-4 permits an open requisition for up to 24 months."]
+    - ["Q3", "Operating divisions are wound down to free venue capacity. Recruitment of recruiters begins in the same format. The panel is selected by elimination."]
+    - ["Q4", "Listing. The prospectus describes the business as a scalable processor of qualified labour with no exposure to employment."]
+
+faq:
+  label: "Frequently asked"
+  title: "Questions boards ask before signing"
+  items:
+    - q: "Is the candidates' work paid?"
+      a: "It is assessed. Payment would convert the assessment into employment, which is the outcome the candidate has applied for and has not yet been awarded."
+    - q: "Do candidates consent?"
+      a: "Every candidate signs Appendix C with the application. The application cannot be submitted without it."
+    - q: "What happens when the position is filled?"
+      a: "The Programme ends for that requisition. For this reason the Practice advises clients on requisition design. See the twelve-month plan."
+    - q: "Is code reviewed by applicants as good as code reviewed by employees?"
+      a: "The merge rate is higher. The Practice measures the merge rate."
+    - q: "Who staffs the Practice?"
+      a: "The Practice's staff are drawn from its own applicant pool."
+
+pricing:
+  label: "Fees"
+  title: "Priced to the pool, not to the hire"
+  sub: "Fees scale with the number of applicants, so that the Practice has no interest in the position being filled.*"
+  tiers:
+    - {name: "Yield Assessment", val: "Fixed", sub: "one requisition", desc: "We establish that the applicant pool is under-monetised. In our experience it always is.", inc: "Includes: YPC baseline", featured: false}
+    - {name: "Candidate Review Stage", val: "Per unit", sub: "per merged review unit, or annual licence", desc: "Pipeline stage, anonymiser, consensus engine, talent-yield-bot. Clients with more than 500 applicants per posting are advised to take the licence.", inc: "Includes: realistic job preview wording", featured: true}
+    - {name: "Candidate Yield Programme", val: "30%", sub: "of Programme revenue", desc: "Assessment Week design, Appendix C, ten revenue instruments, broadcast.", inc: "Venue under your existing contract", featured: false}
+    - {name: "Service Desk and Sprint", val: "Per seat", sub: "per assessed candidate", desc: "Login provisioning and scoring for Solution 3. Sprint facilitation for Solution 4.", inc: "The queue and the roadmap are yours", featured: false}
+  footnote: "*The Practice discloses this alignment of interests here, which satisfies its disclosure policy."
+
+cta:
+  title: ["Your Applicants Are", "Already Working"]
+  sub: "Request a Yield Assessment. We will establish what your applicant pool is worth, assign it work, and report one number monthly."
+  btn: {label: "Review the Solutions", href: "#solutions"}
+  btn2: {label: "Read the Case Studies", href: "#cases"}
+  note: "Suitable clients are identified from their postings.<br>Yield-per-Candidate is reported monthly. Time-to-Hire is retained in an appendix for clients who still track it."
+
+footer:
+  risks: "Risks. The Practice has identified no material risks. Legal review is scheduled after the first quarter of each engagement."

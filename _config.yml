@@ -1,0 +1,3 @@
+title: Recursive Capitalism
+url: https://recursive-capitalism.com
+exclude: [scripts, configs, README.md, Gemfile, Gemfile.lock]

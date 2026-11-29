@@ -1,0 +1,10 @@
+# Index page of recursive-capitalism.com. One row per entry.
+title: "Recursive Capitalism"
+definition: "A system applied to itself until the output is the input."
+lead: "This is a register of such systems. Each entry is written as its operator would describe it."
+entries_label: "Entries"
+entries:
+  - {num: "001", title: "Talent Yield Practice", line: "Hiring, applied to itself: the applicant pool as a workforce and an audience.", href: "/talent-yield/"}
+# Standard footer, rendered on every page of the site.
+copyright: "2026 Recursive Capitalism"
+footer: "As part of our ongoing commitment to client outcomes, we do not provide services and do not accept enquiries."

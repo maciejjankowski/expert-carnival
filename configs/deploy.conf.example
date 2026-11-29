@@ -1,0 +1,4 @@
+# Copy to deploy.conf.local and fill in. deploy.conf.local is not tracked.
+REMOTE_HOST="example.host"
+REMOTE_USER="user"
+REMOTE_PATH="path/to/docroot"

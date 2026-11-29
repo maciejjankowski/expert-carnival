@@ -1,0 +1,47 @@
+---
+layout: null
+permalink: /
+---
+{%- assign s = site.data.site -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ s.title }}</title>
+<meta name="description" content="{{ s.definition | escape }}">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f4f1ea;color:#141414;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7}
+main{max-width:680px;margin:0 auto;padding:96px 16px 64px}
+h1{font-size:40px;line-height:1.15;margin-bottom:24px;letter-spacing:-.5px}
+.def{font-size:22px;font-style:italic;margin-bottom:16px}
+.lead{color:#555;margin-bottom:56px}
+.label{font:600 11px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#7a1f1f;margin-bottom:12px}
+ol{list-style:none;border-top:1px solid #e8e8e8}
+li{border-bottom:1px solid #e8e8e8;padding:20px 0;display:flex;gap:20px}
+.no{font:600 13px/1.9 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#888;font-variant-numeric:tabular-nums}
+a{color:#7a1f1f;font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+li p{color:#555;font-size:16px}
+footer a{font-weight:400}
+.footer-line{margin-top:6px}
+footer{margin-top:72px;font:12px/1.8 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#888}
+@media(max-width:600px){main{padding-top:56px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>{{ s.title }}</h1>
+  <p class="def">{{ s.definition }}</p>
+  <p class="lead">{{ s.lead }}</p>
+  <div class="label">{{ s.entries_label }}</div>
+  <ol>
+    {%- for e in s.entries %}
+    <li><span class="no">{{ e.num }}</span><div><a href="{{ e.href }}">{{ e.title }}</a><p>{{ e.line }}</p></div></li>
+    {%- endfor %}
+  </ol>
+  <footer>{% include footer.html %}</footer>
+</main>
+</body>
+</html>

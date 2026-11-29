@@ -1,0 +1,230 @@
+---
+layout: null
+permalink: /talent-yield/
+---
+{%- assign y = site.data.yield -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="{{ y.canonical }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ y.title }}</title>
+<meta name="description" content="{{ y.description | escape }}">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { background:#f4f1ea; }
+body { background:#f4f1ea; color:#141414; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.65; }
+a { color:#7a1f1f; }
+.topbar { background:#f4f1ea; border-bottom:2px solid #141414; padding:0 32px; height:64px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
+.topbar-name { font-size:17px; font-weight:700; letter-spacing:.5px; }
+.topbar-sub { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; color:#6b6b6b; letter-spacing:2px; text-transform:uppercase; }
+.topbar-links { display:flex; gap:24px; list-style:none; }
+.topbar-links a { color:#141414; text-decoration:none; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:.3px; }
+.topbar-links a:hover { color:#7a1f1f; }
+.topbar-act { border:1px solid #141414; color:#141414; padding:8px 16px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; text-decoration:none; }
+@media (max-width:800px){ .topbar-links{display:none;} }
+.masthead { padding:88px 32px 72px; border-bottom:1px solid #141414; }
+.masthead-inner { max-width:860px; margin:0 auto; }
+.masthead-kicker { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#7a1f1f; letter-spacing:3px; text-transform:uppercase; margin-bottom:20px; display:block; }
+.masthead-title { font-size:56px; font-weight:400; line-height:1.05; margin-bottom:24px; letter-spacing:-1px; }
+.masthead-title em { font-style:italic; }
+.masthead-sub { font-size:20px; color:#3a3a3a; max-width:640px; margin-bottom:36px; }
+.masthead-act { display:inline-block; background:#141414; color:#f4f1ea; padding:14px 28px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; margin:4px 8px 4px 0; }
+.masthead-act-2 { display:inline-block; border:1px solid #141414; color:#141414; padding:14px 28px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; margin:4px 0; }
+@media (max-width:700px){ .masthead-title{font-size:38px;} }
+.block { padding:64px 32px; max-width:1040px; margin:0 auto; }
+.block-full { padding:64px 32px; }
+.block-label { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#7a1f1f; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+.block-title { font-size:34px; font-weight:400; margin-bottom:14px; line-height:1.15; letter-spacing:-.3px; }
+.block-sub { font-size:17px; color:#4a4a4a; max-width:640px; margin-bottom:36px; }
+.copy { max-width:700px; }
+.copy p { margin-bottom:18px; }
+.cols3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.cols4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+@media (max-width:1000px){ .cols4{grid-template-columns:1fr 1fr;} }
+@media (max-width:900px){ .cols3{grid-template-columns:1fr;} }
+@media (max-width:600px){ .cols4{grid-template-columns:1fr;} }
+.card { background:#fbfaf6; border:1px solid #141414; padding:28px 24px; }
+.card .n { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; color:#7a1f1f; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; display:block; }
+.card h3 { font-size:19px; font-weight:700; margin-bottom:10px; }
+.card p { font-size:15px; color:#3a3a3a; }
+.tint { background:#ebe7dc; border-top:1px solid #141414; border-bottom:1px solid #141414; }
+table.data { width:100%; border-collapse:collapse; font-size:15px; }
+table.data td, table.data th { text-align:left; padding:12px 10px; border-bottom:1px solid #c9c4b6; vertical-align:top; }
+table.data th { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#7a1f1f; border-bottom:2px solid #141414; }
+.tablewrap { overflow-x:auto; }
+.note { font-size:15px; color:#3a3a3a; max-width:700px; margin-top:24px; }
+.gets { max-width:700px; margin:20px 0 0 22px; }
+.gets li { margin-bottom:8px; }
+h3.sub { font-size:21px; font-weight:700; margin-top:36px; }
+.plans { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+@media (max-width:900px){ .plans{grid-template-columns:1fr 1fr;} }
+@media (max-width:600px){ .plans{grid-template-columns:1fr;} }
+.plan { background:#fbfaf6; border:1px solid #141414; padding:28px 24px; }
+.plan--lead { background:#141414; color:#f4f1ea; }
+.plan--lead .plan-desc, .plan--lead .plan-sub, .plan--lead .plan-inc { color:rgba(244,241,234,.7); }
+.plan-name { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#7a1f1f; margin-bottom:12px; }
+.plan--lead .plan-name { color:#f4f1ea; }
+.plan-val { font-size:32px; font-weight:400; line-height:1; }
+.plan-sub { font-size:12px; color:#6b6b6b; margin:6px 0 14px; }
+.plan-desc { font-size:15px; color:#3a3a3a; }
+.plan-inc { font-size:12px; color:#6b6b6b; border-top:1px solid #c9c4b6; margin-top:14px; padding-top:10px; }
+.faq dt { font-weight:700; margin-top:22px; }
+.faq dd { color:#3a3a3a; }
+.close { background:#141414; color:#f4f1ea; padding:80px 32px; text-align:center; }
+.close-title { font-size:38px; font-weight:400; margin-bottom:16px; line-height:1.15; }
+.close-title em { font-style:italic; }
+.close-sub { font-size:17px; color:rgba(244,241,234,.75); max-width:640px; margin:0 auto 32px; }
+.close-act { display:inline-block; background:#f4f1ea; color:#141414; padding:16px 36px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; margin:4px; }
+.close-act-2 { display:inline-block; border:1px solid rgba(244,241,234,.6); color:#f4f1ea; padding:16px 36px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; margin:4px; }
+.close-note { font-size:12px; color:rgba(244,241,234,.5); margin-top:28px; line-height:1.9; }
+.colophon { padding:24px 32px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#6b6b6b; text-align:center; line-height:2; border-top:1px solid #141414; }
+.colophon a { color:#6b6b6b; text-decoration:none; }
+.footer-line { max-width:760px; margin:6px auto 0; }
+@media (max-width:700px){ .block,.block-full{padding:48px 16px;} .topbar{padding:0 16px;} .masthead{padding:56px 16px 48px;} .close{padding:56px 16px;} }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-id">
+    <div class="topbar-name">{{ y.nav.brand }}</div>
+    <div class="topbar-sub">{{ y.nav.sub }}</div>
+  </div>
+  <ul class="topbar-links">
+    {%- for l in y.nav.links %}
+    <li><a href="{{ l.href }}">{{ l.label }}</a></li>
+    {%- endfor %}
+  </ul>
+  <a href="#contact" class="topbar-act">{{ y.nav.cta }}</a>
+</nav>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="masthead-kicker">{{ y.hero.kicker }}</span>
+    <h1 class="masthead-title">{{ y.hero.title[0] }}<br><em>{{ y.hero.title[1] }}</em></h1>
+    <div class="masthead-sub">{{ y.hero.sub }}</div>
+    <a href="{{ y.hero.cta.href }}" class="masthead-act">{{ y.hero.cta.label }}</a>
+    <a href="{{ y.hero.cta2.href }}" class="masthead-act-2">{{ y.hero.cta2.label }}</a>
+  </div>
+</div>
+
+<div class="block" id="premise">
+  <div class="block-label">{{ y.premise.label }}</div>
+  <div class="block-title">{{ y.premise.title }}</div>
+  <div class="copy">{% for p in y.premise.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+</div>
+
+<div class="block-full tint" id="solutions">
+  <div class="block" style="padding-top:0;padding-bottom:0">
+    <div class="block-label">{{ y.solutions.label }}</div>
+    <div class="block-title">{{ y.solutions.title }}</div>
+    <div class="cols4">
+      {%- for c in y.solutions.cells %}
+      <div class="card"><div class="n">{{ c.n }}</div><h3>{{ c.h }}</h3><p>{{ c.p }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="block" id="cyp">
+  <div class="block-label">{{ y.cyp.label }}</div>
+  <div class="block-title">{{ y.cyp.title }}</div>
+  <div class="copy">{% for p in y.cyp.paragraphs %}<p>{{ p }}</p>{% endfor %}<p>{{ y.cyp.table_intro }}</p></div>
+  <div class="tablewrap"><table class="data">
+    <tr><th>#</th>{% for h in y.cyp.head %}<th>{{ h }}</th>{% endfor %}</tr>
+    {%- for r in y.cyp.rows %}
+    <tr><td>{{ forloop.index }}</td>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+    {%- endfor %}
+  </table></div>
+</div>
+
+<div class="block-full tint" id="crs">
+  <div class="block" style="padding-top:0;padding-bottom:0">
+    <div class="block-label">{{ y.crs.label }}</div>
+    <div class="block-title">{{ y.crs.title }}</div>
+    <div class="block-sub">{{ y.crs.sub }}</div>
+    <div class="cols3">
+      {%- for c in y.crs.stages %}
+      <div class="card"><div class="n">{{ c.n }}</div><h3>{{ c.h }}</h3><p>{{ c.p }}</p></div>
+      {%- endfor %}
+    </div>
+    <p class="note">{{ y.crs.note }}</p>
+    <h3 class="sub">{{ y.crs.gets_title }}</h3>
+    <ul class="gets">{% for g in y.crs.gets %}<li>{{ g }}</li>{% endfor %}</ul>
+    <p class="note">{{ y.crs.candidate }}</p>
+  </div>
+</div>
+
+{%- assign blocks = "asd,aas" | split: "," %}
+{%- for k in blocks %}{% assign b = y[k] %}
+<div class="block" id="{{ k }}">
+  <div class="block-label">{{ b.label }}</div>
+  <div class="block-title">{{ b.title }}</div>
+  <div class="copy">{% for p in b.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+</div>
+{%- endfor %}
+
+<div class="block-full tint" id="cases">
+  <div class="block" style="padding-top:0;padding-bottom:0">
+    <div class="block-label">{{ y.cases.label }}</div>
+    <div class="block-title">{{ y.cases.title }}</div>
+    <div class="block-sub">{{ y.cases.sub }}</div>
+    <div class="cols3">
+      {%- for c in y.cases.items %}
+      <div class="card"><div class="n">{{ c.n }}</div><h3>{{ c.h }}</h3><p>{{ c.p }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="block" id="plan">
+  <div class="block-label">{{ y.plan.label }}</div>
+  <div class="block-title">{{ y.plan.title }}</div>
+  <table class="data">
+    <tr>{% for h in y.plan.head %}<th>{{ h }}</th>{% endfor %}</tr>
+    {%- for r in y.plan.rows %}
+    <tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+    {%- endfor %}
+  </table>
+</div>
+
+<div class="block-full tint">
+  <div class="block" style="padding-top:0;padding-bottom:0">
+    <div class="block-label">{{ y.faq.label }}</div>
+    <div class="block-title">{{ y.faq.title }}</div>
+    <dl class="faq copy">
+      {%- for f in y.faq.items %}
+      <dt>{{ f.q }}</dt>
+      <dd>{{ f.a }}</dd>
+      {%- endfor %}
+    </dl>
+  </div>
+</div>
+
+<div class="block" id="pricing">
+  <div class="block-label">{{ y.pricing.label }}</div>
+  <div class="block-title">{{ y.pricing.title }}</div>
+  <div class="block-sub">{{ y.pricing.sub }}</div>
+  <div class="plans">
+    {%- for t in y.pricing.tiers %}
+    <div class="plan{% if t.featured %} plan--lead{% endif %}"><div class="plan-name">{{ t.name }}</div><div class="plan-val">{{ t.val }}</div><div class="plan-sub">{{ t.sub }}</div><div class="plan-desc">{{ t.desc }}</div><div class="plan-inc">{{ t.inc }}</div></div>
+    {%- endfor %}
+  </div>
+  <div style="margin-top:20px;font-size:12px;color:#888;line-height:1.9;max-width:700px">{{ y.pricing.footnote }}</div>
+</div>
+
+<div class="close" id="contact">
+  <div class="close-title">{{ y.cta.title[0] }}<br><em>{{ y.cta.title[1] }}</em></div>
+  <div class="close-sub">{{ y.cta.sub }}</div>
+  <a href="{{ y.cta.btn.href }}" class="close-act">{{ y.cta.btn.label }}</a>
+  <a href="{{ y.cta.btn2.href }}" class="close-act-2">{{ y.cta.btn2.label }}</a>
+  <div class="close-note">{{ y.cta.note }}<br>{{ y.footer.risks }}</div>
+</div>
+
+<div class="colophon">
+  {% include footer.html %}
+</div>
+</body>
+</html>
