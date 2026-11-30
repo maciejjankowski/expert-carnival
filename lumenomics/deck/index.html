@@ -1,0 +1,70 @@
+---
+layout: null
+permalink: /lumenomics/deck/
+---
+{%- assign y = site.data.lumenomics -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ y.deck.title }}</title>
+<meta name="description" content="{{ y.deck.description | escape }}">
+<link rel="canonical" href="https://recursive-capitalism.com/lumenomics/deck/">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/white.min.css">
+<style>
+:root{ --ink:#141414; --acc:#7a1f1f; --paper:#f4f1ea; --mut:#5a5a5a; --hi:#e9d8a6; }
+.reveal { font-family:Georgia,'Times New Roman',serif; font-size:30px; color:var(--ink); }
+.reveal .slides { background:var(--paper); }
+.reveal h1,.reveal h2,.reveal h3 { font-family:inherit; text-transform:none; letter-spacing:-.5px; color:var(--ink); font-weight:400; }
+.reveal h1 { font-size:2.2em; line-height:1.05; }
+.reveal h2 { font-size:1.5em; line-height:1.15; margin-bottom:.5em; }
+.reveal p { line-height:1.45; }
+.reveal .k { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:.42em; letter-spacing:4px; text-transform:uppercase; color:var(--acc); margin-bottom:.8em; display:block; }
+.reveal .dark { color:var(--paper); } .reveal .dark h1,.reveal .dark h2,.reveal .dark h3 { color:var(--paper); } .reveal .dark .k { color:var(--hi); } .reveal .dark em { color:var(--hi); } .reveal .dark .mut { color:rgba(244,241,234,.65); }
+.reveal em { color:var(--acc); font-style:italic; }
+.reveal .mut { color:var(--mut); font-size:.75em; }
+.reveal .cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px; text-align:left; margin-top:.6em; }
+.reveal .cols.two { grid-template-columns:1fr 1fr; }
+.reveal .card { border-top:2px solid var(--ink); padding-top:14px; font-size:.72em; line-height:1.45; }
+.reveal .card b { display:block; font-size:1.05em; margin-bottom:6px; color:var(--ink); font-weight:700; }
+.reveal .dark .card { border-top-color:var(--hi); } .reveal .dark .card b { color:var(--paper); }
+.reveal .eq { font-size:.78em; text-align:left; line-height:1.9; font-variant-numeric:tabular-nums; }
+.reveal .eq span { color:var(--acc); }
+.reveal table { font-size:.62em; margin:0 auto; }
+.reveal table th { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; color:var(--acc); font-weight:700; letter-spacing:2px; text-transform:uppercase; font-size:.8em; }
+.reveal .dark table th { color:var(--hi); }
+.reveal table td, .reveal table th { padding:.35em .9em; border-bottom:1px solid rgba(20,20,20,.2); }
+.reveal .dark table td, .reveal .dark table th { border-bottom-color:rgba(244,241,234,.25); }
+.reveal a { color:var(--acc); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+{%- for s in y.deck.slides %}
+<section{% if s.dark %} data-background-color="#141414" class="dark"{% else %} data-background-color="#f4f1ea"{% endif %}>
+  {%- if s.kicker %}<span class="k">{{ s.kicker }}</span>{% endif %}
+  {%- if s.h1 %}<h1 class="r-fit-text">{{ s.h1 }}</h1>{% endif %}
+  {%- if s.h2 %}<h2{% if s.h2b %} class="r-fit-text"{% endif %}>{{ s.h2 }}</h2>{% endif %}
+  {%- if s.h2b %}<h2 class="r-fit-text">{{ s.h2b }}</h2>{% endif %}
+  {%- if s.lead %}<p class="mut">{{ s.lead }}</p>{% endif %}
+  {%- if s.lead2 %}<p class="mut">{{ s.lead2 }}</p>{% endif %}
+  {%- if s.cards %}<div class="cols{% if s.cards.size == 2 %} two{% endif %}">{% for c in s.cards %}<div class="card"><b>{{ c.b }}</b>{{ c.t }}</div>{% endfor %}</div>{% endif %}
+  {%- if s.eq %}<div class="eq">{% for l in s.eq %}{{ l }}<br>{% endfor %}</div>{% endif %}
+  {%- if s.table %}<table><tr>{% for h in s.table_head %}<th>{{ h }}</th>{% endfor %}</tr>{% for r in s.table %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table>{% endif %}
+  {%- if s.link %}<p><a href="{{ s.link.href }}">{{ s.link.label }}</a></p>{% endif %}
+  {%- if s.after %}<p class="mut" style="margin-top:1em">{{ s.after }}</p>{% endif %}
+  {%- if s.after_small %}<p class="mut" style="font-size:.55em;margin-top:.8em">{{ s.after_small }}</p>{% endif %}
+  {%- if s.notes %}<aside class="notes">{{ s.notes }}</aside>{% endif %}
+</section>
+{%- endfor %}
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({ hash:true, slideNumber:'c/t', center:true, transition:'fade', transitionSpeed:'slow', hideInactiveCursor:true, pdfSeparateFragments:true, defaultTiming:90, width:1180, height:720, margin:0.08, minScale:0.2, maxScale:2.0, plugins:[RevealNotes] });
+</script>
+</body>
+</html>

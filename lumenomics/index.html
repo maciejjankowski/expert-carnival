@@ -1,0 +1,285 @@
+---
+layout: null
+permalink: /lumenomics/
+---
+{%- assign y = site.data.lumenomics -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="{{ y.canonical }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ y.title }}</title>
+<meta name="description" content="{{ y.description | escape }}">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { background:#f4f1ea; }
+body { background:#f4f1ea; color:#141414; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.65; }
+a { color:#7a1f1f; }
+.topbar { background:#f4f1ea; border-bottom:2px solid #141414; padding:0 32px; height:64px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
+.topbar-name { font-size:17px; font-weight:700; letter-spacing:.5px; }
+.topbar-sub { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; color:#6b6b6b; letter-spacing:2px; text-transform:uppercase; }
+.topbar-links { display:flex; gap:24px; list-style:none; }
+.topbar-links a { color:#141414; text-decoration:none; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:.3px; }
+.topbar-links a:hover { color:#7a1f1f; }
+.topbar-act { border:1px solid #141414; color:#141414; padding:8px 16px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; text-decoration:none; }
+@media (max-width:800px){ .topbar-links{display:none;} }
+.masthead { padding:88px 32px 72px; border-bottom:1px solid #141414; }
+.masthead-inner { max-width:860px; margin:0 auto; }
+.masthead-kicker { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#7a1f1f; letter-spacing:3px; text-transform:uppercase; margin-bottom:20px; display:block; }
+.masthead-title { font-size:56px; font-weight:400; line-height:1.05; margin-bottom:24px; letter-spacing:-1px; }
+.masthead-title em { font-style:italic; }
+.masthead-sub { font-size:20px; color:#3a3a3a; max-width:640px; margin-bottom:36px; }
+.masthead-act { display:inline-block; background:#141414; color:#f4f1ea; padding:14px 28px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; margin:4px 8px 4px 0; }
+.masthead-act-2 { display:inline-block; border:1px solid #141414; color:#141414; padding:14px 28px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; margin:4px 0; }
+@media (max-width:700px){ .masthead-title{font-size:38px;} }
+.block { padding:64px 32px; max-width:1040px; margin:0 auto; }
+.block-full { padding:64px 32px; }
+.block-label { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#7a1f1f; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+.block-title { font-size:34px; font-weight:400; margin-bottom:14px; line-height:1.15; letter-spacing:-.3px; }
+.block-sub { font-size:17px; color:#4a4a4a; max-width:640px; margin-bottom:36px; }
+.copy { max-width:700px; }
+.copy p { margin-bottom:18px; }
+.cols3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.cols4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+@media (max-width:1000px){ .cols4{grid-template-columns:1fr 1fr;} }
+@media (max-width:900px){ .cols3{grid-template-columns:1fr;} }
+@media (max-width:600px){ .cols4{grid-template-columns:1fr;} }
+.card { background:#fbfaf6; border:1px solid #141414; padding:28px 24px; }
+.card .n { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; color:#7a1f1f; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; display:block; }
+.card h3 { font-size:19px; font-weight:700; margin-bottom:10px; }
+.card p { font-size:15px; color:#3a3a3a; }
+.tint { background:#ebe7dc; border-top:1px solid #141414; border-bottom:1px solid #141414; }
+table.data { width:100%; border-collapse:collapse; font-size:15px; }
+table.data td, table.data th { text-align:left; padding:12px 10px; border-bottom:1px solid #c9c4b6; vertical-align:top; }
+table.data th { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#7a1f1f; border-bottom:2px solid #141414; }
+.tablewrap { overflow-x:auto; }
+.note { font-size:15px; color:#3a3a3a; max-width:700px; margin-top:24px; }
+.gets { max-width:700px; margin:20px 0 0 22px; }
+.gets li { margin-bottom:8px; }
+h3.sub { font-size:21px; font-weight:700; margin-top:36px; }
+.plans { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+@media (max-width:900px){ .plans{grid-template-columns:1fr 1fr;} }
+@media (max-width:600px){ .plans{grid-template-columns:1fr;} }
+.plan { background:#fbfaf6; border:1px solid #141414; padding:28px 24px; }
+.plan--lead { background:#141414; color:#f4f1ea; }
+.plan--lead .plan-desc, .plan--lead .plan-sub, .plan--lead .plan-inc { color:rgba(244,241,234,.7); }
+.plan-name { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#7a1f1f; margin-bottom:12px; }
+.plan--lead .plan-name { color:#f4f1ea; }
+.plan-val { font-size:32px; font-weight:400; line-height:1; }
+.plan-sub { font-size:12px; color:#6b6b6b; margin:6px 0 14px; }
+.plan-desc { font-size:15px; color:#3a3a3a; }
+.plan-inc { font-size:12px; color:#6b6b6b; border-top:1px solid #c9c4b6; margin-top:14px; padding-top:10px; }
+.faq dt { font-weight:700; margin-top:22px; }
+.faq dd { color:#3a3a3a; }
+.close { background:#141414; color:#f4f1ea; padding:80px 32px; text-align:center; }
+.close-title { font-size:38px; font-weight:400; margin-bottom:16px; line-height:1.15; }
+.close-title em { font-style:italic; }
+.close-sub { font-size:17px; color:rgba(244,241,234,.75); max-width:640px; margin:0 auto 32px; }
+.close-act { display:inline-block; background:#f4f1ea; color:#141414; padding:16px 36px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; margin:4px; }
+.close-act-2 { display:inline-block; border:1px solid rgba(244,241,234,.6); color:#f4f1ea; padding:16px 36px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; margin:4px; }
+.close-note { font-size:12px; color:rgba(244,241,234,.5); margin-top:28px; line-height:1.9; }
+.colophon { padding:24px 32px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#6b6b6b; text-align:center; line-height:2; border-top:1px solid #141414; }
+.colophon a { color:#6b6b6b; text-decoration:none; }
+.footer-line { max-width:760px; margin:6px auto 0; }
+@media (max-width:700px){ .block,.block-full{padding:48px 16px;} .topbar{padding:0 16px;} .masthead{padding:56px 16px 48px;} .close{padding:56px 16px;} }
+
+.model { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+@media (max-width:900px){ .model{grid-template-columns:1fr;} }
+.ctrl { margin-bottom:22px; }
+.ctrl label { display:flex; justify-content:space-between; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:13px; color:#3a3a3a; margin-bottom:6px; }
+.ctrl label b { color:#141414; font-variant-numeric:tabular-nums; }
+.ctrl input[type=range] { width:100%; accent-color:#7a1f1f; }
+.ctrl small { display:block; font-size:12px; color:#6b6b6b; margin-top:4px; line-height:1.5; }
+.readout { background:#141414; color:#f4f1ea; padding:32px; }
+.readout .k { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:rgba(244,241,234,.6); margin-bottom:6px; }
+.readout .v { font-size:40px; line-height:1.1; font-variant-numeric:tabular-nums; }
+.readout .v small { font-size:14px; color:rgba(244,241,234,.6); }
+.readout .row { margin-bottom:26px; }
+.readout .line { font-size:14px; color:rgba(244,241,234,.7); line-height:1.7; border-top:1px solid rgba(244,241,234,.2); padding-top:16px; }
+.street { display:flex; gap:3px; margin:18px 0 6px; }
+.street i { flex:1; height:34px; background:#2b2b2b; border-radius:2px 2px 0 0; }
+.street i.on { background:#e9d8a6; box-shadow:0 0 14px rgba(233,216,166,.6); }
+.hours { display:flex; gap:3px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:9px; color:rgba(244,241,234,.45); }
+.hours span { flex:1; text-align:center; }
+details { margin-top:28px; font-size:14px; color:#3a3a3a; }
+summary { cursor:pointer; color:#7a1f1f; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-id">
+    <div class="topbar-name">{{ y.nav.brand }}</div>
+    <div class="topbar-sub">{{ y.nav.sub }}</div>
+  </div>
+  <ul class="topbar-links">
+    {%- for l in y.nav.links %}
+    <li><a href="{{ l.href }}">{{ l.label }}</a></li>
+    {%- endfor %}
+  </ul>
+  <a href="#contact" class="topbar-act">{{ y.nav.cta }}</a>
+</nav>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="masthead-kicker">{{ y.hero.kicker }}</span>
+    <h1 class="masthead-title">{{ y.hero.title[0] }}<br><em>{{ y.hero.title[1] }}</em></h1>
+    <div class="masthead-sub">{{ y.hero.sub }}</div>
+    <a href="{{ y.hero.cta.href }}" class="masthead-act">{{ y.hero.cta.label }}</a>
+    <a href="{{ y.hero.cta2.href }}" class="masthead-act-2">{{ y.hero.cta2.label }}</a>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-label">{{ y.programme.label }}</div>
+  <div class="block-title">{{ y.programme.title }}</div>
+  <div class="copy">{% for p in y.programme.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+</div>
+
+<div class="block-full tint" id="model">
+  <div class="block" style="padding-top:0;padding-bottom:0">
+    <div class="block-label">{{ y.model.label }}</div>
+    <div class="block-title">{{ y.model.title }}</div>
+    <div class="block-sub">{{ y.model.sub }}</div>
+    <div class="model">
+      <div>
+        {%- for c in y.model.controls %}
+        <div class="ctrl"><label>{{ c.label }} <b id="o_{{ c.id }}"></b></label><input type="range" id="{{ c.id }}" min="{{ c.min }}" max="{{ c.max }}" step="{{ c.step }}" value="{{ c.value }}">{% if c.note != "" %}<small>{{ c.note }}</small>{% endif %}</div>
+        {%- endfor %}
+      </div>
+      <div class="readout">
+        <div class="row"><div class="k">{{ y.model.readout.off }}</div><div class="v" id="r_off"></div></div>
+        <div class="row"><div class="k">{{ y.model.readout.hours }}</div><div class="v" id="r_hours"></div></div>
+        <div class="row"><div class="k">{{ y.model.readout.need }}</div><div class="v" id="r_need"></div></div>
+        <div class="street" id="street"></div>
+        <div class="hours">{% for h in y.model.hours %}<span>{{ h }}</span>{% endfor %}</div>
+        <div class="line" id="r_line"></div>
+      </div>
+    </div>
+    <details>
+      <summary>{{ y.model.datasheet_summary }}</summary>
+      <div class="tablewrap"><table class="data" id="datasheet"></table></div>
+      <p style="margin-top:12px">{{ y.model.method }}</p>
+    </details>
+    <div style="margin-top:36px">
+      <div class="block-label">{{ y.model.runs_label }}</div>
+      <table class="data">
+        <tr>{% for h in y.model.runs_head %}<th>{{ h }}</th>{% endfor %}</tr>
+        {%- for r in y.model.runs %}
+        <tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+        {%- endfor %}
+      </table>
+      <p class="note" style="margin-top:10px">{{ y.model.runs_note }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="block" id="stages">
+  <div class="block-label">{{ y.stages.label }}</div>
+  <div class="block-title">{{ y.stages.title }}</div>
+  <div class="cols3">
+    {%- for c in y.stages.cells %}
+    <div class="card"><div class="n">{{ c.n }}</div><h3>{{ c.h }}</h3><p>{{ c.p }}</p></div>
+    {%- endfor %}
+  </div>
+</div>
+
+<div class="block-full tint" id="premium">
+  <div class="block" style="padding-top:0;padding-bottom:0">
+    <div class="block-label">{{ y.premium.label }}</div>
+    <div class="block-title">{{ y.premium.title }}</div>
+    <div class="copy">{% for p in y.premium.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+  </div>
+</div>
+
+<div class="block" id="legal">
+  <div class="block-label">{{ y.legal.label }}</div>
+  <div class="block-title">{{ y.legal.title }}</div>
+  <div class="copy">{% for p in y.legal.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+</div>
+
+<div class="block-full tint">
+  <div class="block" style="padding-top:0;padding-bottom:0">
+    <div class="block-label">{{ y.faq.label }}</div>
+    <div class="block-title">{{ y.faq.title }}</div>
+    <dl class="faq copy">
+      {%- for f in y.faq.items %}
+      <dt>{{ f.q }}</dt>
+      <dd>{{ f.a }}</dd>
+      {%- endfor %}
+    </dl>
+  </div>
+</div>
+
+<div class="block" id="pricing">
+  <div class="block-label">{{ y.pricing.label }}</div>
+  <div class="block-title">{{ y.pricing.title }}</div>
+  <div class="block-sub">{{ y.pricing.sub }}</div>
+  <div class="plans">
+    {%- for t in y.pricing.tiers %}
+    <div class="plan{% if t.featured %} plan--lead{% endif %}"><div class="plan-name">{{ t.name }}</div><div class="plan-val">{{ t.val }}</div><div class="plan-sub">{{ t.sub }}</div><div class="plan-desc">{{ t.desc }}</div><div class="plan-inc">{{ t.inc }}</div></div>
+    {%- endfor %}
+  </div>
+  <div class="note" style="font-size:12px;color:#6b6b6b">{{ y.pricing.footnote }}</div>
+</div>
+
+<div class="close" id="contact">
+  <div class="close-title">{{ y.cta.title[0] }}<br><em>{{ y.cta.title[1] }}</em></div>
+  <div class="close-sub">{{ y.cta.sub }}</div>
+  <a href="{{ y.cta.btn.href }}" class="close-act">{{ y.cta.btn.label }}</a>
+  <a href="{{ y.cta.btn2.href }}" class="close-act-2">{{ y.cta.btn2.label }}</a>
+  <div class="close-note">{{ y.cta.note }}</div>
+</div>
+
+<div class="colophon">
+  {% include footer.html %}
+</div>
+
+<script>
+// LUX-ROI public model. Every constant is listed in the data sheet with its source.
+var K = {{ y.model.constants | jsonify }};
+K.src = {{ y.model.sources | jsonify }};
+var BASE_NOTE = {{ y.model.base_rate_note | jsonify }};
+var base_rate = 0; // fatal incidents per lamp-hour of darkness
+function fmtH(h){ return (h<10?'0':'')+h+':00'; }
+function money(x){ if(x>=1e9) return '$'+(x/1e9).toFixed(1)+' bn'; if(x>=1e6) return '$'+(x/1e6).toFixed(1)+' m'; return '$'+Math.round(x).toLocaleString(); }
+function run(){
+  var vsl=+vslEl.value*1e6, inc=+incEl.value, prem=Math.pow(10,+premEl.value), att=+attEl.value/100, lamps=+lampsEl.value, kwh=+kwhEl.value;
+  document.getElementById('o_vsl').textContent='$'+(+vslEl.value).toFixed(1)+' m';
+  document.getElementById('o_inc').textContent=inc.toFixed(2)+'x';
+  document.getElementById('o_prem').textContent=Math.round(prem)+'x';
+  document.getElementById('o_att').textContent=att*100+'%';
+  document.getElementById('o_lamps').textContent=lamps;
+  document.getElementById('o_kwh').textContent='$'+kwh.toFixed(2)+'/kWh';
+  document.getElementById('o_w').textContent=K.lamp_w;
+  var cost=lamps*K.lamp_w/1000*kwh; // USD per hour
+  var lit=0, off=null, cells='';
+  for(var i=0;i<14;i++){
+    var harm=lamps*base_rate*K.profile[i]*att*vsl*inc*prem;
+    var on=harm>cost; if(on) lit++; else if(off===null) off=i;
+    cells+='<i class="'+(on?'on':'')+'" title="'+fmtH((17+i)%24)+': harm '+money(harm)+' vs cost '+money(cost)+'"></i>';
+  }
+  document.getElementById('street').innerHTML=cells;
+  var offH = off===null ? 'never' : fmtH((17+off)%24);
+  document.getElementById('r_off').innerHTML = off===0 ? 'At sunset <small>17:00</small>' : offH;
+  document.getElementById('r_hours').innerHTML = lit+' <small>of 14</small>';
+  var need = base_rate>0 ? cost/(lamps*base_rate*K.profile[1]*att*inc*prem) : 0;
+  document.getElementById('r_need').innerHTML = money(need);
+  var line = 'Light costs '+money(cost)+' an hour on this street. At 18:00 the model expects harm of '+money(lamps*base_rate*K.profile[1]*att*vsl*inc*prem)+' an hour. ';
+  line += need>vsl ? 'A life would have to be worth '+money(need)+' for the light to pay; you have entered '+money(vsl)+'. The model recommends darkness, and a Premium Citizen quote.' : 'The light pays. The Practice recommends a review of the attribution share.';
+  document.getElementById('r_line').textContent=line;
+}
+var vslEl=document.getElementById('vsl'),incEl=document.getElementById('inc'),premEl=document.getElementById('prem'),attEl=document.getElementById('att'),lampsEl=document.getElementById('lamps'),kwhEl=document.getElementById('kwh');
+[vslEl,incEl,premEl,attEl,lampsEl,kwhEl].forEach(function(e){e.addEventListener('input',run);});
+function init(){
+  base_rate = K.night_deaths/(K.lamps_pl*K.dark_hours);
+  var t='<tr><th>Constant</th><th>Value</th><th>Source</th></tr>';
+  K.src.forEach(function(r){ t+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><a href="'+r[2]+'" rel="nofollow">'+r[2].replace(/^https?:\/\//,'').slice(0,60)+'</a></td></tr>'; });
+  t+='<tr><td>Base fatal-incident rate</td><td>'+base_rate.toExponential(2)+' per lamp-hour</td><td>'+BASE_NOTE+'</td></tr>';
+  document.getElementById('datasheet').innerHTML=t; run();
+}
+init();
+</script>
+</body>
+</html>

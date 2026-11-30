@@ -1,0 +1,228 @@
+# Lumenomics Practice / LUX-ROI. Single source of truth for /lumenomics/ and /lumenomics/deck/.
+# HTML is structure only; every string and every model constant lives here.
+# The model constants carry their sources; the practice, its fees and its guarantees are fiction.
+
+title: "Lumenomics - LUX-ROI - Light Where It Pays"
+description: "LUX-ROI by the Lumenomics Practice: the first model that tells a municipality, to the minute, at what hour its residents stop being worth lighting. Diagnosis, recommendation, compliance audit, Premium Citizen coefficient, Legal Shield."
+canonical: "https://recursive-capitalism.com/lumenomics/"
+deck_url: "/lumenomics/deck/"
+page_url: "/lumenomics/"
+
+nav:
+  brand: "LUMENOMICS"
+  sub: "Practice &nbsp;&middot;&nbsp; Recursive Capitalism, entry 002"
+  links:
+    - {label: "Index", href: "/"}
+    - {label: "The Model", href: "#model"}
+    - {label: "Implementation", href: "#stages"}
+    - {label: "Premium Citizen", href: "#premium"}
+    - {label: "Legal Shield", href: "#legal"}
+    - {label: "Fees", href: "#pricing"}
+    - {label: "Council Deck &rarr;", href: "/lumenomics/deck/"}
+  cta: "Request Diagnosis"
+
+hero:
+  kicker: "Lumenomics Practice &middot; Evidence-Based Urban Infrastructure"
+  title: ["Light Where", "It Pays"]
+  sub: "The Lumenomics Practice introduces LUX-ROI, the first model that lets a municipality establish, to the minute, the hour at which its residents stop being worth lighting."
+  cta: {label: "Run the Model", href: "#model"}
+  cta2: {label: "Council Presentation", href: "/lumenomics/deck/"}
+
+programme:
+  label: "The Programme"
+  title: "Every street gets its own switch-off hour"
+  paragraphs:
+    - "A street light costs money every hour it burns. A dark street costs money only when something happens on it. Until now, municipalities have resolved this with a timer and a feeling. LUX-ROI replaces the feeling."
+    - "The model joins the real-time price of electricity with the local value of a statistical life, weighted by district income, the value of the vehicles parked on the street and the probability that a victim will file a complaint. Each street receives an individual switch-off hour, calculated to the minute. The precision, we stress, is a property of the model, not of the data."
+    - "LUX-ROI does not make political decisions. Political decisions are made by the parameters."
+
+model:
+  label: "Public Model"
+  title: "Set the value of a life. Watch your street."
+  sub: "The Practice publishes the model in full so that any resident can verify when, and why, the lights go out. Move the sliders. The street responds."
+  controls:
+    - {id: "vsl", label: "Value of a statistical life", min: 0.5, max: 15, step: 0.1, value: 13.7, note: "USD millions. Preset: US Department of Transportation, $13.7 million (2024). Polish official unit cost of a road fatality: 2.6 million PLN, about $0.67 million. The council picks one."}
+    - {id: "inc", label: "District income weight", min: 0.3, max: 2.5, step: 0.05, value: 1, note: "Median district income relative to the city. The model weights the life by it. We did not invent this; we parameterised it."}
+    - {id: "prem", label: "Premium Citizen coefficient", min: 0, max: 3, step: 0.05, value: 0, note: "Purchased by the district council. Log scale, 1x to 1,000x. Renewable annually."}
+    - {id: "att", label: "Share of night incidents attributed to darkness", min: 0, max: 100, step: 1, value: 50, note: "Percent. The evidence ranges from a few percent (ambient light and robbery) to none (English and Welsh switch-off study). The model accepts any value the client prefers."}
+    - {id: "lamps", label: "Lamps on the street", min: 5, max: 200, step: 5, value: 40, note: ""}
+    - {id: "kwh", label: "Electricity price", min: 0.05, max: 0.60, step: 0.01, value: 0.25, note: "USD per kWh, tariff paid by the municipality. LED lamp at <span id=\"o_w\"></span> W."}
+  readout:
+    off: "Recommended switch-off"
+    hours: "Lit hours per night"
+    need: "Value a life would need for light at 18:00"
+  hours: ["17","18","19","20","21","22","23","00","01","02","03","04","05","06"]
+  datasheet_summary: "Data sheet: every constant in the model, with its source"
+  datasheet_head: ["Constant", "Value", "Source"]
+  method: "Method. Hourly cost of light = lamps &times; lamp power &times; electricity price. Hourly expected harm = lamps &times; base fatal-incident rate per lamp-hour &times; hourly activity profile &times; share attributed to darkness &times; value of a statistical life &times; district income weight &times; Premium Citizen coefficient. The light stays on for every hour in which expected harm exceeds the cost of light."
+  runs_label: "Reference runs"
+  runs_head: ["Life valued at", "Darkness blamed for", "Switch-off"]
+  runs:
+    - ["$13.7 million (United States)", "50% of night incidents", "Never. The light pays all night."]
+    - ["$13.7 million (United States)", "7% (clock-change study)", "01:00, back on at 05:00"]
+    - ["$0.67 million (Poland, 2.6 million PLN)", "50%", "21:00"]
+    - ["$0.67 million, district income weight 0.5", "50%", "19:00"]
+    - ["Any", "0% (England and Wales study)", "Sunset"]
+  runs_note: "Forty lamps, 70 W, $0.25 per kWh. The hour is not a property of the street. It is a property of whose life, and which study, the council selected."
+  # Constants used by the script. Sources are listed in the data sheet on the page.
+  constants:
+    lamp_w: 70
+    night_deaths: 646
+    lamps_pl: 3300000
+    dark_hours: 4100
+    profile: [3, 3, 2, 2, 1, 1, 0.5, 0.5, 0.2, 0.2, 0.2, 0.2, 0.8, 0.8]
+    vsl_pl_usd: 667000
+  sources:
+    - ["Value of a statistical life, USA", "$13.7 million (base year 2024); $14.2 million for 2025", "https://www.transportation.gov/office-policy/transportation-policy/revised-departmental-guidance-on-valuation-of-a-statistical-life-in-economic-analysis"]
+    - ["Unit cost of a road fatality, Poland", "2.6 million PLN (2022), seriously injured 4.2 million PLN", "https://ibdim.edu.pl/wp-content/uploads/2026/02/Inowroclaw-Icrash-KRBRD.pdf"]
+    - ["Road deaths, Poland 2024", "1,896 in total; 214 at night on lit roads, 432 at night on unlit roads; 428 pedestrians", "https://statystyka.policja.pl/download/20/447022/Wypadkidrogowe2024.pdf"]
+    - ["Street lamps in Poland", "3.3 million luminaires (industry figure, origin not stated)", "https://www.gramwzielone.pl/trendy/20306662/sztuczna-inteligencja-pomoze-w-zarzadzaniu-oswietleniem-polskich-miast"]
+    - ["LED street lamp power", "30 to 70 W, municipal modernisation specification", "https://www.nowiny.com.pl/wp-content/uploads/2021/01/Ad-11.-Modernizacja-oswietlenia-ulicznego-na-terenie-gminy-Sitkowka-Nowiny-Etap-IV..docx"]
+    - ["Electricity, municipal group purchase", "0.691 PLN/kWh commodity only (GZM 2024-25); under 0.50 PLN/kWh (Krakow 2025). Distribution fees excluded; the slider default of $0.25 includes an allowance for them", "https://www.wnp.pl/rynki/slaskie-grupa-zakupowa-gzm-kupi-od-tauronu-energie-elektryczna-w-latach-2026-27,1003151.html"]
+    - ["Switch-off and collisions, England and Wales", "62 local authorities: no evidence of a change in night-time collisions; no evidence of a change in crime for switch-off (RR 0.11, CI 0.01 to 2.75)", "https://pubmed.ncbi.nlm.nih.gov/26219885/"]
+    - ["Ambient light and robbery, USA", "Clock change to daylight saving time: a 7% decrease in robberies", "https://doi.org/10.1162/REST_a_00547"]
+    - ["A council that switched off", "Cornwall, UK: lights off usually between midnight and 5 am; projected saving GBP 680,000 a year", "https://www.cornwall.gov.uk/transport-parking-and-streets/roads-highways-and-pavements/streetlighting"]
+  base_rate_note: "our arithmetic: 646 night road deaths / (3.3 million lamps x 4100 dark hours)"
+
+stages:
+  label: "Implementation"
+  title: "Three stages. One is optional, at your own risk."
+  cells:
+    - {n: "Stage 1", h: "Diagnosis", p: "We establish that the municipality is lighting sub-optimally. In our experience it always is. The finding is delivered in a 60-page report with a heat map of streets lit beyond their economic justification."}
+    - {n: "Stage 2", h: "Recommendation", p: "We state, street by street, when to switch off. The schedule is uploaded to the lighting controller and to Annex 7 of the budget resolution, where it becomes publicly available and therefore accepted by residents."}
+    - {n: "Stage 3", h: "Compliance Audit", p: "For a separate fee we verify that the municipality switched off as recommended. Clients who omit the audit forfeit the outcome guarantee. The guarantee covers the model's outcome, not the street's."}
+
+premium:
+  label: "Premium Citizen"
+  title: "For districts whose residents feel undervalued"
+  paragraphs:
+    - "A district council may purchase an elevated value-of-life coefficient. The coefficient enters the model directly and moves the district's switch-off hour later by up to ninety minutes at the standard tier. Higher tiers are available for districts that can afford them, which the model confirms is the correct order."
+    - "The value of life in the Premium Citizen package is renewable annually. Districts that let it lapse return to their baseline valuation at the next billing cycle, and to darkness at the next sunset."
+    - "Councils frequently ask whether purchasing a higher value of life for their residents is in good taste. We refer them to the data sheet, where the value of life is already a parameter, and point out that they are merely choosing to pay for it."
+
+legal:
+  label: "Included in every subscription"
+  title: "Lumenomics Legal Shield"
+  paragraphs:
+    - "We understand that switching off a street light on the basis of an equation may raise questions from families, prosecutors and local journalists. The municipality is not left alone with the model."
+    - "Every subscription includes complete documentation establishing that the decision to switch off was objective, data-driven and taken by an algorithm rather than by anyone in particular. Every incident after dark receives a Certificate of Model Compliance confirming that it occurred during an hour in which it was economically justified."
+    - "The package includes litigation. In court our partner counsel show that the injured party, by walking down an unlit street, accepted the risk coefficient assigned to their district, which was publicly available in Annex 7 of the budget resolution."
+    - "Where a case nonetheless ends in damages, the award is entered into the model as the cost of the incident. This raises the value of life in that district and extends its lighting the following year. We call this learning by verdict."
+    - "Legal Shield does not cover claims arising from model error, because the model does not make errors. Errors are made by reality, when it departs from the assumptions."
+
+faq:
+  label: "Frequently asked"
+  title: "Questions councils ask before signing"
+  items:
+    - q: "Studies show that switching lights off at night did not increase collisions or crime. Does this not undermine the model?"
+      a: "On the contrary. The model incorporates the finding and recommends switching off earlier."
+    - q: "Other studies show that an extra hour of evening light reduces robbery by several percent."
+      a: "The model incorporates this finding as well. Both findings are parameters. The client selects the weight. See \"Share of night incidents attributed to darkness\" above."
+    - q: "Why does the poorer district go dark first?"
+      a: "Because the model values losses in money. A stolen car in a wealthy district is worth more, and a lost year of income is worth more. Councils that prefer the poorer district to go dark second may count losses in incidents rather than in money, which produces the opposite ranking. The model supports either unit. The choice of unit is the only decision left to the council, and we recommend making it quietly."
+    - q: "Is the precision of the switch-off minute real?"
+      a: "The minute is real. The inputs that produce it are estimates with a wide range. The model reports the minute, not the range, because the controller takes a minute."
+    - q: "Who sets the value of a statistical life?"
+      a: "Somebody must. The American figure is twenty times the Polish one. Whoever has the modellers sets the parameter. The council has us."
+
+pricing:
+  label: "Fees"
+  title: "Priced to the lighting budget, not to the work"
+  sub: "Each engagement is priced at a fixed share of the client's annual street-lighting bill, so that the fee shrinks as the lights go out and the model has a reason to be careful.*"
+  tiers:
+    - {name: "Diagnosis", val: "12%", sub: "of annual lighting spend", desc: "The finding that you light sub-optimally, with heat map, 60 pages, council presentation.", inc: "Includes: the council deck", featured: false}
+    - {name: "Recommendation", val: "20%", sub: "of annual lighting spend, per year", desc: "Street-level switch-off schedule, controller upload, Annex 7 drafting, Legal Shield, Certificates of Model Compliance.", inc: "Includes: learning by verdict", featured: true}
+    - {name: "Compliance Audit", val: "8%", sub: "of annual lighting spend, per year", desc: "We verify that you switched off as told. Required for the outcome guarantee.", inc: "Optional. Not recommended as optional.", featured: false}
+    - {name: "Premium Citizen", val: "From 2x", sub: "value-of-life coefficient, per district, per year", desc: "Elevated valuation of residents. Later switch-off. Billed to the district council, not to the residents, who are merely revalued.", inc: "Renewable annually", featured: false}
+  footnote: "*The fee is a share of the lighting bill before the model is applied. After the model is applied the bill falls and the share does not. We disclose this here, which satisfies our disclosure policy."
+
+cta:
+  title: ["Your Residents Are Worth", "Exactly This Much Light"]
+  sub: "Request a diagnosis. We will establish that you are lighting sub-optimally, tell you when to stop, and certify every subsequent incident as economically justified."
+  btn: {label: "Run the Model", href: "#model"}
+  btn2: {label: "Council Presentation", href: "/lumenomics/deck/"}
+  note: "Legal Shield is provided through partner counsel. Certificates of Model Compliance are issued by the model.<br>LUX-ROI outputs are recommendations. Switch-off decisions remain with the municipality, which remains with the model."
+
+deck:
+  title: "LUX-ROI: Light Where It Pays. Council presentation"
+  description: "The Lumenomics Practice presents LUX-ROI to the municipal council: the hour at which residents stop being worth lighting, in 14 slides."
+  slides:
+    - dark: true
+      kicker: "Lumenomics Practice"
+      h1: "Light Where It Pays"
+      lead: "LUX-ROI. A presentation to the Municipal Council."
+      notes: "Open flat. No joke. Thank the council for the hour, note that the hour cost them money, and that this is the subject."
+    - kicker: "The question"
+      h2: "At what hour do your residents<br>stop being worth lighting?"
+      lead: "Until today the answer has been a timer and a feeling. We replace the feeling."
+      notes: "Pause after the question. Let someone object. The objection is the sales process."
+    - kicker: "Two costs"
+      cards:
+        - {b: "A lit street", t: "Costs money every hour it burns. The invoice is exact and arrives monthly."}
+        - {b: "A dark street", t: "Costs money only when something happens on it. The estimate is wide and arrives in court."}
+      after: "One side of the ledger is hard. The other is ours to set."
+    - kicker: "Three inputs"
+      cards:
+        - {b: "Price of electricity", t: "Per kWh, per hour, from your tariff."}
+        - {b: "Value of a statistical life", t: "$13.7 million in the United States. $0.67 million (2.6 million PLN) in Poland. The council picks one."}
+        - {b: "What darkness causes", t: "Share of night incidents attributed to the absence of light. From a few percent to none. The council picks one."}
+      notes: "Two of the three inputs are decisions dressed as numbers. Say so plainly; it reassures them."
+    - kicker: "What the evidence says"
+      cards:
+        - {b: "62 English and Welsh authorities", t: "switched off or dimmed lights at night. No evidence of a change in night-time collisions. No evidence of a change in crime."}
+        - {b: "Clock change, United States", t: "An extra hour of evening light: robberies fall 7%."}
+      after: "The model incorporates both findings. It recommends switching off earlier."
+      notes: "If a councillor says the first study undermines the model, agree warmly. The model takes the finding as a parameter and goes dark sooner."
+    - kicker: "One street, one hour"
+      eq:
+        - "Light: 40 lamps &times; 70 W &times; $0.25/kWh = <span>$0.70 per hour</span>"
+        - "Harm: 40 lamps &times; 4.8 x 10<sup>-8</sup> fatal incidents per lamp-hour &times; 3.0 (18:00 activity) &times; 50% attribution &times; $13.7 million = <span>$39 per hour</span>"
+        - "Light pays when a life is worth <span>$244,000 at 18:00, and $3.67 million at 02:00</span>."
+      notes: "Read it slowly. The arithmetic is the whole pitch. Every number has a source in the data sheet on the site."
+    - dark: true
+      kicker: "Result"
+      h2: "Switch-off: <em>whose life, which study</em>"
+      table_head: ["Life valued at", "Darkness blamed for", "Switch-off"]
+      table:
+        - ["$13.7 m (United States)", "50%", "never"]
+        - ["$13.7 m (United States)", "7%, clock-change study", "01:00 to 05:00"]
+        - ["$0.67 m (Poland)", "50%", "21:00"]
+        - ["$0.67 m, poorer district x0.5", "50%", "19:00"]
+        - ["any", "0%, England and Wales study", "sunset"]
+      after_small: "Same forty lamps. The hour is a property of the parameters, not of the street."
+    - kicker: "Implementation"
+      cards:
+        - {b: "1. Diagnosis", t: "We establish that you light sub-optimally. You do."}
+        - {b: "2. Recommendation", t: "Street by street, to the minute. Uploaded to the controller and to Annex 7 of the budget resolution."}
+        - {b: "3. Compliance audit", t: "Separate fee. We check that you switched off as told. Skip it and the outcome guarantee lapses."}
+    - kicker: "Who goes dark first"
+      h2: "The poorer district."
+      lead: "Losses counted in money favour the wealthy street: the car is worth more, the lost income is worth more. Losses counted in incidents favour the poor one. The model supports either unit."
+      lead2: "The choice of unit is the last decision left to this council. We recommend making it quietly."
+      notes: "This is the slide where the room goes quiet. Do not fill the silence."
+    - dark: true
+      kicker: "Premium Citizen"
+      h2: "For districts whose residents<br>feel <em>undervalued</em>"
+      lead: "A district council may purchase an elevated value-of-life coefficient. Switch-off moves later by up to ninety minutes at the standard tier. Renewable annually."
+    - kicker: "Included: Legal Shield"
+      cards:
+        - {b: "Documentation", t: "The decision was objective, data-driven, and taken by an algorithm rather than by anyone in particular."}
+        - {b: "Certificate of Model Compliance", t: "Issued for every incident after dark, confirming it occurred in an economically justified hour."}
+        - {b: "Learning by verdict", t: "Damages awarded are entered as the cost of the incident, raising the district's value of life for next year."}
+      after: "Legal Shield does not cover model error. The model does not make errors. Reality departs from the assumptions."
+    - kicker: "Fees"
+      table_head: ["Stage", "Fee", "Basis"]
+      table:
+        - ["Diagnosis", "12%", "of annual lighting spend"]
+        - ["Recommendation + Legal Shield", "20%", "per year"]
+        - ["Compliance audit", "8%", "per year"]
+        - ["Premium Citizen", "from 2x", "coefficient, per district, per year"]
+      after: "Share of the bill before the model is applied. The bill falls. The share does not."
+    - dark: true
+      h2: "The model does not make political decisions."
+      h2b: "<em>Parameters do.</em>"
+    - kicker: "Next step"
+      h2: "Request a diagnosis"
+      lead: "We will establish that you light sub-optimally, tell you when to stop, and certify every subsequent incident."
+      link: {label: "recursive-capitalism.com/lumenomics", href: "https://recursive-capitalism.com/lumenomics/"}
+      after_small: "Move the sliders yourself. The model is public; the darkness is yours."

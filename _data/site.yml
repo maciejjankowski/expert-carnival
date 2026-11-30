@@ -5,6 +5,7 @@ lead: "This is a register of such systems. Each entry is written as its operator
 entries_label: "Entries"
 entries:
   - {num: "001", title: "Talent Yield Practice", line: "Hiring, applied to itself: the applicant pool as a workforce and an audience.", href: "/talent-yield/"}
+  - {num: "002", title: "Lumenomics Practice", line: "Street lighting, priced to the life it protects: the switch-off hour as a parameter, the verdict as next year's input.", href: "/lumenomics/"}
 # Standard footer, rendered on every page of the site.
 copyright: "2026 Recursive Capitalism"
 footer: "As part of our ongoing commitment to client outcomes, we do not provide services and do not accept enquiries."
