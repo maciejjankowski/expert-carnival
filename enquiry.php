@@ -6,7 +6,7 @@
  * Secrets: relay-data/config.php next to this file, returning
  *   ['TELEGRAM_BOT_TOKEN' => '...', 'TELEGRAM_CHAT_ID' => '...']
  * Same mechanism as maciejjankowski.com/relay.php and kontakt.php (open_basedir on
- * MyDevil confines PHP to the web root, so the file lives inside it). It is never in
+ * The host confines PHP to the web root, so the file lives inside it). It is never in
  * git (.gitignore) and rsync without --delete leaves it alone on the server.
  * Missing or empty config: the handler answers politely and sends nothing.
  *
