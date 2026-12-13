@@ -104,7 +104,6 @@ cjd:
     - "The application is a form of at least fifteen screens (Candidate Experience Standard CES-1, cl. 2, \"a thorough application is a considered application\"). The reference form has seventeen. Each screen is a data point under Analytics Policy AN-1, a sponsorship slot under Procurement Policy PR-9 and a filter under RP-4, which requires that every candidate is assessed."
     - "Time on screen, edits and exit are recorded per screen. The partner for screen 9 is the assessment-tools supplier already under contract. The footer band of every other screen is sold to the client's preferred suppliers in rotation."
     - "Candidates who leave before screen 17 are reported as having self-selected. In the reference case 312 of 2,184 candidates reach screen 17, a Commitment Rate of 14.3%. The remaining 1,872 are retained in the Talent Pool (TP-1) and receive the client's job alerts weekly (TP-1, cl. 4), 52 a year. Each alert returns the candidate to screen 1 of the next posting."
-    - ""
   table_intro: "The reference form. Each screen is required by a policy the client already has."
   head: ["Screen", "Policy basis"]
   rows:
