@@ -3,7 +3,7 @@
 # Fiction throughout: clients, policies, figures and case studies are invented.
 
 title: "Talent Yield Practice - HR as a Revenue Centre"
-description: "The Talent Yield Practice: four solutions that turn an applicant pool into a revenue line and a workforce, without changing a word of your recruitment policy."
+description: "The Talent Yield Practice: five solutions that turn an applicant pool into a revenue line and a workforce, without changing a word of your recruitment policy."
 canonical: "https://recursive-capitalism.com/talent-yield/"
 
 nav:
@@ -22,7 +22,7 @@ nav:
 hero:
   kicker: "Talent Yield Practice &middot; Evidence-Based Workforce Monetisation"
   title: ["2,184 Applicants", "Is a Market"]
-  sub: "The Talent Yield Practice offers four solutions that convert an applicant pool into a revenue line and a workforce, without changing a word of your recruitment policy."
+  sub: "The Talent Yield Practice offers five solutions that convert an applicant pool into a revenue line and a workforce, without changing a word of your recruitment policy."
   cta: {label: "See the Solutions", href: "#solutions"}
   cta2: {label: "Candidate Review Stage", href: "#crs"}
 
@@ -36,12 +36,13 @@ premise:
 
 solutions:
   label: "The Offering"
-  title: "Four solutions. Clients typically begin with the second."
+  title: "Five solutions. Clients typically begin with the second."
   cells:
     - {n: "Solution 1", h: "Candidate Yield Programme", p: "A five-day televised Assessment Week for the entire applicant pool, with ten revenue instruments, each tied to a policy the client already has."}
     - {n: "Solution 2", h: "Candidate Review Stage", p: "For engineering roles. Candidates are assessed by reviewing the client's own unmerged pull requests. Consensus merges the code."}
     - {n: "Solution 3", h: "Applicant Service Desk", p: "For support and operations roles. The assessment is a shift on the client's ticket queue. Tickets resolved during assessment are counted as resolved."}
     - {n: "Solution 4", h: "Assessment-as-Sprint", p: "For product, design and analytics roles. Finalists run a two-week sprint on a live roadmap item. The increment belongs to the client."}
+    - {n: "Solution 5", h: "Candidate Journey Design", p: "For every role. The application form, designed to a minimum of fifteen screens. Each screen carries a measure, a sponsor and an exit. Candidates who exit are kept."}
 
 cyp:
   label: "Solution 1"
@@ -96,6 +97,35 @@ aas:
     - "One finalist is hired at the retrospective. The other finalists receive the retrospective."
     - "The Practice recommends Assessment-as-Sprint for roadmap items that have been de-prioritised twice. Those items carry no delivery expectation, so any shipped increment is upside."
 
+cjd:
+  label: "Solution 5 &middot; All roles"
+  title: "Candidate Journey Design"
+  paragraphs:
+    - "The application is a form of at least fifteen screens (Candidate Experience Standard CES-1, cl. 2, \"a thorough application is a considered application\"). The reference form has seventeen. Each screen is a data point under Analytics Policy AN-1, a sponsorship slot under Procurement Policy PR-9 and a filter under RP-4, which requires that every candidate is assessed."
+    - "Time on screen, edits and exit are recorded per screen. The partner for screen 9 is the assessment-tools supplier already under contract. The footer band of every other screen is sold to the client's preferred suppliers in rotation."
+    - "Candidates who leave before screen 17 are reported as having self-selected. In the reference case 312 of 2,184 candidates reach screen 17, a Commitment Rate of 14.3%. The remaining 1,872 are retained in the Talent Pool (TP-1) and receive the client's job alerts weekly (TP-1, cl. 4), 52 a year. Each alert returns the candidate to screen 1 of the next posting."
+    - ""
+  table_intro: "The reference form. Each screen is required by a policy the client already has."
+  head: ["Screen", "Policy basis"]
+  rows:
+    - ["Welcome and role summary", "Candidate Experience Standard CES-1, cl. 1"]
+    - ["Account creation", "Identity Assurance Policy IA-2, cl. 1"]
+    - ["Email confirmation", "IA-2, cl. 2 (\"identity confirmed by a link sent to the address supplied\")"]
+    - ["Password and security questions", "IA-2, cl. 4"]
+    - ["Résumé upload", "Recruitment Policy RP-4, cl. 3"]
+    - ["Parsed profile review", "CES-1, cl. 5 (\"the candidate verifies their own data\")"]
+    - ["Work history, up to ten entries", "RP-4, cl. 5"]
+    - ["Education and certifications", "RP-4, cl. 6"]
+    - ["Competency self-assessment, 48 items", "Competency Framework CF-2"]
+    - ["Equal opportunity monitoring", "Equal Opportunity Policy EO-2, cl. 1"]
+    - ["Right to work and location", "Immigration Compliance Policy IC-1"]
+    - ["Salary expectation", "Compensation Policy CP-3"]
+    - ["Referral and source", "Employee Referral Scheme ER-3"]
+    - ["Consent", "Data Protection Policy DP-1, cl. 2 (\"consent is obtained before submission\")"]
+    - ["Job alert preferences", "TP-1, cl. 4"]
+    - ["Review and submit", "CES-1, cl. 9"]
+    - ["Confirmation and satisfaction survey", "CES-1, cl. 12"]
+
 cases:
   label: "Case Studies"
   title: "Three engagements"
@@ -145,6 +175,7 @@ pricing:
     - {name: "Candidate Review Stage", val: "Per unit", sub: "per merged review unit, or annual licence", desc: "Pipeline stage, anonymiser, consensus engine, talent-yield-bot. Clients with more than 500 applicants per posting are advised to take the licence.", inc: "Includes: realistic job preview wording", featured: true}
     - {name: "Candidate Yield Programme", val: "30%", sub: "of Programme revenue", desc: "Assessment Week design, Appendix C, ten revenue instruments, broadcast.", inc: "Venue under your existing contract", featured: false}
     - {name: "Service Desk and Sprint", val: "Per seat", sub: "per assessed candidate", desc: "Login provisioning and scoring for Solution 3. Sprint facilitation for Solution 4.", inc: "The queue and the roadmap are yours", featured: false}
+    - {name: "Candidate Journey Design", val: "30%", sub: "of slot revenue, per form", desc: "Form design to CES-1, identity confirmation flow, slot sales on every screen opened, Talent Pool alert schedule.", inc: "Includes: Commitment Rate report", featured: false}
   footnote: "*The Practice discloses this alignment of interests here, which satisfies its disclosure policy."
 
 cta:

@@ -42,6 +42,11 @@ a { color:#7a1f1f; }
 .copy p { margin-bottom:18px; }
 .cols3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
 .cols4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.cols5 { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
+.cols5 > * { grid-column:span 2; }
+.cols5 > *:nth-child(4), .cols5 > *:nth-child(5) { grid-column:span 3; }
+@media (max-width:900px){ .cols5{grid-template-columns:1fr 1fr;} .cols5 > *, .cols5 > *:nth-child(4), .cols5 > *:nth-child(5){grid-column:span 1;} }
+@media (max-width:600px){ .cols5{grid-template-columns:1fr;} }
 @media (max-width:1000px){ .cols4{grid-template-columns:1fr 1fr;} }
 @media (max-width:900px){ .cols3{grid-template-columns:1fr;} }
 @media (max-width:600px){ .cols4{grid-template-columns:1fr;} }
@@ -58,8 +63,10 @@ table.data th { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-si
 .gets { max-width:700px; margin:20px 0 0 22px; }
 .gets li { margin-bottom:8px; }
 h3.sub { font-size:21px; font-weight:700; margin-top:36px; }
-.plans { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-@media (max-width:900px){ .plans{grid-template-columns:1fr 1fr;} }
+.plans { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
+.plans > * { grid-column:span 2; }
+.plans > *:nth-child(4), .plans > *:nth-child(5) { grid-column:span 3; }
+@media (max-width:900px){ .plans{grid-template-columns:1fr 1fr;} .plans > *, .plans > *:nth-child(4), .plans > *:nth-child(5){grid-column:span 1;} }
 @media (max-width:600px){ .plans{grid-template-columns:1fr;} }
 .plan { background:#fbfaf6; border:1px solid #141414; padding:28px 24px; }
 .plan--lead { background:#141414; color:#f4f1ea; }
@@ -132,7 +139,7 @@ h3.sub { font-size:21px; font-weight:700; margin-top:36px; }
   <div class="block" style="padding-top:0;padding-bottom:0">
     <div class="block-label">{{ y.solutions.label }}</div>
     <div class="block-title">{{ y.solutions.title }}</div>
-    <div class="cols4">
+    <div class="cols5">
       {%- for c in y.solutions.cells %}
       <div class="card"><div class="n">{{ c.n }}</div><h3>{{ c.h }}</h3><p>{{ c.p }}</p></div>
       {%- endfor %}
@@ -177,6 +184,18 @@ h3.sub { font-size:21px; font-weight:700; margin-top:36px; }
   <div class="copy">{% for p in b.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
 </div>
 {%- endfor %}
+
+<div class="block" id="cjd">
+  <div class="block-label">{{ y.cjd.label }}</div>
+  <div class="block-title">{{ y.cjd.title }}</div>
+  <div class="copy">{% for p in y.cjd.paragraphs %}<p>{{ p }}</p>{% endfor %}<p>{{ y.cjd.table_intro }}</p></div>
+  <div class="tablewrap"><table class="data">
+    <tr><th>#</th>{% for h in y.cjd.head %}<th>{{ h }}</th>{% endfor %}</tr>
+    {%- for r in y.cjd.rows %}
+    <tr><td>{{ forloop.index }}</td>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+    {%- endfor %}
+  </table></div>
+</div>
 
 <div class="block-full tint" id="cases">
   <div class="block" style="padding-top:0;padding-bottom:0">

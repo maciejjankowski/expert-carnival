@@ -2,7 +2,7 @@
 # Facts, figures, instruments and cases are the ones in _data/yield.yml. Derived figures were recomputed for this paper.
 
 page_title: "The Applicant Pool as an Asset. Recursive Capitalism White Papers, No. 2"
-description: "Recursive Capitalism White Papers, No. 2. A method for replacing Time-to-Hire with Yield-per-Candidate, and four solutions that put an applicant pool to work."
+description: "Recursive Capitalism White Papers, No. 2. A method for replacing Time-to-Hire with Yield-per-Candidate, and five solutions that put an applicant pool to work."
 canonical: "https://recursive-capitalism.com/papers/talent-yield/"
 
 nav:
@@ -21,7 +21,7 @@ practice_label: "Practice"
 practice: "Talent Yield Practice"
 date_label: "Date"
 date: "December 2026"
-abstract: "This paper describes how an applicant pool of 2,184 for one position is converted into a revenue line. The paper defines Yield-per-Candidate, reports three engagements and sets out four solutions."
+abstract: "This paper describes how an applicant pool of 2,184 for one position is converted into a revenue line. The paper defines Yield-per-Candidate, reports three engagements and sets out five solutions."
 
 contents_label: "Contents"
 contents:
@@ -39,7 +39,7 @@ summary:
     - "A client that receives 2,184 applications for one position, and interviews 2.6 applicants a day, clears the pipeline in 3.5 years."
     - "The Talent Yield Practice replaces the Time-to-Hire KPI with Yield-per-Candidate: Programme revenue plus avoided labour cost, divided by applicants."
     - "Three engagements covering 3,944 applicants produced two hires, a cleared review backlog, a cleared complaints queue and a shipped redesign."
-    - "The Practice offers four solutions, each priced to the pool and not to the hire."
+    - "The Practice offers five solutions, each priced to the pool and not to the hire."
 
 problem:
   label: "1. The problem"
@@ -149,6 +149,7 @@ implementation:
     - {n: "Stage 2", h: "Candidate Review Stage", fee: "Per merged review unit, or annual licence", p: "For engineering roles. Every unmerged pull request older than the Review SLA (Engineering Policy EP-7, \"no PR waits more than 48 hours\") is sliced into units of 80 to 200 changed lines and anonymised. Each unit is served to seven candidates. Five approvals merge the unit. Three requests for changes return it to the author. EP-7 records the result as \"peer review, extended pool\". The stage is installed between tests and merge and writes the result back as an approval from the service account talent-yield-bot. Clients with more than 500 applicants per posting are advised to take the licence."}
     - {n: "Stage 3", h: "Applicant Service Desk", fee: "Per seat, per assessed candidate", p: "For support and operations roles. Candidates receive a temporary login restricted to tier-one tickets and are assessed on resolution rate, tone and adherence to the knowledge base. Tickets resolved during assessment are counted as resolved. Policy basis: Customer Service Standard CS-3 (\"first response within four hours\") and the work-trial clause in the client's agency contract. The queue is the client's."}
     - {n: "Stage 4", h: "Assessment-as-Sprint", fee: "Per seat, per assessed candidate", p: "For product, design and analytics roles. Finalists run a two-week sprint on a live roadmap item under the client's Agile Policy. The client supplies the product owner. The increment belongs to the client under Appendix C. One finalist is hired at the retrospective. The other finalists receive the retrospective."}
+    - {n: "Stage 5", h: "Candidate Journey Design", fee: "30% of slot revenue, per form", p: "For every role. The application form is designed to a minimum of fifteen screens (Candidate Experience Standard CES-1, cl. 2). Each screen is a data point under Analytics Policy AN-1, a sponsorship slot under Procurement Policy PR-9 and a filter under RP-4. Candidates who leave before the last screen are reported as having self-selected: 312 of 2,184 complete the form, a Commitment Rate of 14.3%. The remaining 1,872 are retained in the Talent Pool under TP-1 and receive job alerts weekly, 52 a year. Slot revenue accrues on every screen opened. The reference form of seventeen screens is listed on the Practice's page."}
   after:
     - "The Practice recommends Stage 4 for roadmap items that have been de-prioritised twice."
 
