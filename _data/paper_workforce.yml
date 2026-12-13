@@ -1,0 +1,180 @@
+# White Paper No. 3, /papers/distributed-labour/. Every string of the paper lives here; HTML is structure only.
+# Facts (applicants, backlog, roles, hires, review mechanics) are the ones in _data/yield.yml and paper No. 2.
+# Every other input is a Practice assumption and sits in the Appendix table. All derived figures were recomputed for this paper.
+
+page_title: "Distributed Labour Without Employment. Recursive Capitalism White Papers, No. 3"
+description: "Recursive Capitalism White Papers, No. 3. A method for reporting assessed candidate hours as Workforce Equivalent per Posting, applied to three engagements."
+canonical: "https://recursive-capitalism.com/papers/distributed-labour/"
+
+nav:
+  brand: "RECURSIVE CAPITALISM"
+  sub: "White Papers"
+  links:
+    - {label: "Index", href: "/"}
+    - {label: "Papers", href: "/papers/"}
+    - {label: "Practices", href: "/practices/"}
+    - {label: "Print", href: "#print"}
+
+series: "Recursive Capitalism White Papers, No. 3"
+title: "Distributed Labour Without Employment"
+subtitle: "A method for reporting candidate work as Workforce Equivalent per Posting"
+practice_label: "Practice"
+practice: "Talent Yield Practice"
+date_label: "Date"
+date: "December 2026"
+abstract: "This paper defines Workforce Equivalent per Posting (WEP), the number of full-time employees that the assessed hours of an applicant pool amount to. WEP is computed for three engagements and set against the headcount plan."
+
+contents_label: "Contents"
+contents:
+  - {id: "summary", label: "Executive summary"}
+  - {id: "problem", label: "1. The problem"}
+  - {id: "method", label: "2. Method"}
+  - {id: "findings", label: "3. Findings"}
+  - {id: "implications", label: "4. Implications for boards"}
+  - {id: "implementation", label: "5. Implementation"}
+  - {id: "appendix", label: "Appendix. Assumptions and arithmetic"}
+
+summary:
+  label: "Executive summary"
+  sentences:
+    - "A client's headcount plan counts the people it employs and does not count the people who are present in its process."
+    - "The Talent Yield Practice introduces Workforce Equivalent per Posting (WEP): assessed hours of candidate work on the client's own work, divided by the client's standard annual hours per full-time employee and by the number of postings."
+    - "Across three engagements, 3,944 applicants supplied 2,336.7 assessed hours, a Workforce Equivalent of 1.22 across six postings."
+    - "WEP per posting was 0.33 at the regional bank, 0.50 at the logistics software house and 0.10 at the public broadcaster."
+    - "The paper sets out the planning rules a board applies to WEP and the five solutions through which it is generated."
+
+problem:
+  label: "1. The problem"
+  paragraphs:
+    - "A headcount plan states an establishment in posts. A freeze fixes the number of posts."
+    - "The three engagements in paper No. 2 began with standing work. The regional bank held 214 unmerged pull requests older than its Review SLA (Engineering Policy EP-7, \"no PR waits more than 48 hours\"). The public broadcaster had carried a mobile app redesign on its roadmap for three years, in a year in which it cited a hiring freeze. Table 1 sets the work against the pools."
+  table_label: "Table 1. Standing work and applicant pools"
+  table_head: ["Quantity", "Value", "Source"]
+  rows:
+    - ["Bank: unmerged pull requests older than the SLA", "214", "Client record"]
+    - ["Bank: applicants for one posting", "1,120", "Client record"]
+    - ["Logistics software house: applicants for one posting", "2,184", "Client record"]
+    - ["Broadcaster: roles posted", "4", "Client record"]
+    - ["Broadcaster: applicants", "640", "Client record"]
+  after:
+    - "A hiring freeze binds payroll. It does not bind the number of persons present in a process."
+    - "The Practice reports that number in hours."
+
+method:
+  label: "2. Method"
+  paragraphs:
+    - "Paper No. 2 defined Yield-per-Candidate, in which avoided labour cost is a price. A price needs a quantity. WEP is the quantity."
+  eq_label: "The definition"
+  eq:
+    - "<b>Assessed hours (H)</b> = (units &times; candidates per unit &times; minutes per unit) &divide; 60, summed over the solutions that deliver work to the client"
+    - "<b>Workforce Equivalent (WE)</b> = H &divide; F"
+    - "<b>Workforce Equivalent per Posting (WEP)</b> = WE &divide; P"
+  after_eq:
+    - "H counts hours of work that the client would otherwise have performed, or left undone, on its own backlog, its own queue or its own roadmap. Hours at stations and hours of viewing are not counted. Solution 1 and Solution 5 contribute no hours to H."
+    - "F is the client's standard annual hours per full-time employee, 1,920: 240 working days (paper No. 2, Table 1) at 8 hours. P is the number of postings opened under the engagement. Every other input is a stated Practice assumption, listed in the Appendix with its value."
+  table_label: "Table 2. Headcount and WEP"
+  table_head: ["", "Headcount", "Workforce Equivalent per Posting"]
+  kpis:
+    - ["Numerator", "Contracted hours", "Assessed candidate hours"]
+    - ["Denominator", "Standard annual hours per full-time employee", "The same, and postings"]
+    - ["Improves when", "A post is filled", "Work is delivered to the pool"]
+    - ["Subject to a hiring freeze", "Yes", "No"]
+    - ["Reported", "In the headcount plan", "Monthly, beside Yield-per-Candidate"]
+  table_note: "WEP is reported to one decimal place of hours and two of equivalents. Rounded figures are never carried into a later step."
+
+findings:
+  label: "3. Findings"
+  paragraphs:
+    - "WEP is computed for the three engagements of paper No. 2. Table 3 gives the result. Tables 4 to 6 give the arithmetic for each engagement from the inputs in the Appendix."
+  table_label: "Table 3. Three engagements, WEP"
+  table_head: ["Institution", "Postings", "Assessed hours", "WE", "WEP"]
+  cases:
+    - ["Regional bank, Baltic coast", "1", "624.2", "0.33", "0.33"]
+    - ["Logistics software house, Lower Silesia", "1", "962.5", "0.50", "0.50"]
+    - ["Public broadcaster", "4", "750.0", "0.39", "0.10"]
+    - ["Total", "6", "2,336.7", "1.22", "0.20"]
+  after_cases:
+    - "3,944 applicants supplied 2,336.7 hours, or 0.59 hours each. Two were hired."
+  bank_label: "Table 4. Regional bank, Solution 2"
+  bank_head: ["Quantity", "Arithmetic", "Result"]
+  bank:
+    - ["Reviews delivered", "214 units x 7 candidates", "1,498"]
+    - ["Minutes", "1,498 x 25", "37,450"]
+    - ["Assessed hours", "37,450 / 60", "624.2"]
+    - ["Workforce Equivalent", "624.2 / 1,920", "0.33"]
+    - ["WEP", "0.33 / 1 posting", "0.33"]
+  after_bank:
+    - "The 1,120 applicants of the bank each delivered 0.56 hours."
+  logistics_label: "Table 5. Logistics software house, Solutions 1 and 2"
+  logistics_head: ["Quantity", "Arithmetic", "Result"]
+  logistics:
+    - ["Reviews delivered", "330 units x 7 candidates", "2,310"]
+    - ["Minutes", "2,310 x 25", "57,750"]
+    - ["Assessed hours, Solution 2", "57,750 / 60", "962.5"]
+    - ["Assessed hours, Solution 1", "Stations scored, not delivered", "0.0"]
+    - ["Workforce Equivalent", "962.5 / 1,920", "0.50"]
+    - ["WEP", "0.50 / 1 posting", "0.50"]
+  broadcaster_label: "Table 6. Public broadcaster, Solutions 1, 3 and 4"
+  broadcaster_head: ["Quantity", "Arithmetic", "Result"]
+  broadcaster:
+    - ["Assessed hours, Solution 3", "1,350 tickets x 12 min / 60", "270.0"]
+    - ["Assessed hours, Solution 4", "6 finalists x 2 weeks x 40 h", "480.0"]
+    - ["Assessed hours, Solution 1", "Stations scored, not delivered", "0.0"]
+    - ["Assessed hours, total", "270.0 + 480.0", "750.0"]
+    - ["Workforce Equivalent", "750.0 / 1,920", "0.39"]
+    - ["WEP", "0.39 / 4 postings", "0.10"]
+  after:
+    - "The inputs that move the result are the minutes per unit and the backlog size. At 20 minutes per review unit the bank's WEP is 0.26 (214 x 7 x 20 / 60 / 1,920); at 30 minutes it is 0.39. The Practice holds the value at 25 minutes for all engagements, so that results are comparable."
+    - "WEP is lowest where the postings are most numerous: the broadcaster's four postings share one sprint and one queue."
+
+implications:
+  label: "4. Implications for boards"
+  items:
+    - {h: "Headcount planning", p: "The Practice recommends that the headcount plan carry a second column. The first column states posts held and is subject to the freeze. The second states the Workforce Equivalent present in the process and is not."}
+    - {h: "Posting volume", p: "A further posting raises the pool, and the Workforce Equivalent with it, only while the backlog holds work that has not yet been served. The bank's 214 units are served to seven candidates each, once. RP-4 permits an open requisition for up to 24 months."}
+    - {h: "Objection: hours that cannot be rostered", p: "Boards observe that candidate hours cannot be scheduled, directed or retained, and that an equivalent is therefore not a colleague. The hours are directed by the backlog. They are retained in the Talent Pool under TP-1."}
+    - {h: "Consent", p: "Every candidate signs Appendix C with the application, as in paper No. 2. The clause is not extended for WEP. The hours are recorded by the assessment platform and are available to the candidate on request under GDPR Art. 15."}
+    - {h: "Quality of the hours", p: "Candidate hours are scored. A review that does not meet the rubric is not counted in H, and the unit is served again to seven further candidates. The Practice reports H net of rejected reviews in the second month of an engagement."}
+    - {h: "Reporting", p: "WEP is reported monthly beside Yield-per-Candidate. Assessed hours are the physical quantity behind the avoided labour cost term."}
+    - {h: "Staffing of the Practice", p: "The Practice's headcount plan carries both columns. The second is the larger."}
+  plan_label: "Table 7. The twelve-month plan"
+  plan_head: ["Quarter", "Milestone"]
+  plan:
+    - ["Q1", "Headcount held at the budgeted establishment. First posting opened. WEP reported from week one."]
+    - ["Q2", "Open postings reach a combined Workforce Equivalent of 1.0. The plan is revised to show both columns on one page."]
+    - ["Q3", "The hiring freeze is renewed. The second column is not subject to it."]
+    - ["Q4", "Establishment review. Budgeted posts are reduced by the Workforce Equivalent held in the pool, rounded down."]
+
+implementation:
+  label: "5. Implementation"
+  paragraphs:
+    - "The five solutions through which Workforce Equivalent is generated are implemented as set out in White Paper No. 2. WEP is reported for every posting from the first, including postings that are not filled."
+
+appendix:
+  label: "Appendix. Assumptions and arithmetic"
+  paragraphs:
+    - "Table 8 lists every input to the arithmetic of this paper. Inputs marked as the Practice's assumption are not taken from the engagement records."
+  table_label: "Table 8. Inputs and assumptions"
+  table_head: ["Input", "Value", "Basis"]
+  instruments:
+    - ["Standard annual hours per full-time employee (F)", "1,920", "240 working days (paper No. 2, Table 1) x 8 hours"]
+    - ["Minutes per review unit", "25", "Practice assumption"]
+    - ["Candidates per review unit", "7", "Solution 2"]
+    - ["Review units, bank", "214", "One per pull request, Practice assumption"]
+    - ["Review units, logistics software house", "330", "Practice assumption"]
+    - ["Minutes per tier-one ticket", "12", "Practice assumption"]
+    - ["Tickets cleared, broadcaster", "1,350", "Practice assumption, over nine days"]
+    - ["Work-trial allowance per candidate", "1 working day", "Client's agency contract"]
+    - ["Sprint length", "2 weeks", "Solution 4"]
+    - ["Hours per sprint week", "40", "Practice assumption"]
+    - ["Finalists per sprint", "6", "Practice assumption"]
+    - ["Sprints, broadcaster", "1", "Mobile app redesign"]
+    - ["Postings: bank, logistics, broadcaster", "1, 1, 4", "Client record"]
+    - ["Hours counted for Solutions 1 and 5", "0", "Method, section 2"]
+  notes:
+    - "Bank: 214 x 7 = 1,498 reviews; 1,498 x 25 = 37,450 minutes; 37,450 / 60 = 624.17 hours; 624.17 / 1,920 = 0.325, reported as 0.33."
+    - "Logistics: 330 x 7 = 2,310 reviews; 2,310 x 25 = 57,750 minutes; 57,750 / 60 = 962.5 hours; 962.5 / 1,920 = 0.501, reported as 0.50."
+    - "Broadcaster: 1,350 x 12 = 16,200 minutes = 270 hours; 6 x 2 x 40 = 480 hours; 270 + 480 = 750 hours; 750 / 1,920 = 0.391, reported as 0.39; 0.391 / 4 = 0.098, reported as 0.10 per posting."
+    - "Total: 624.17 + 962.5 + 750 = 2,336.67 hours; 2,336.67 / 1,920 = 1.217, reported as 1.22; 1.217 / 6 postings = 0.20 per posting; 2,336.67 / 3,944 applicants = 0.59 hours each; 624.17 / 1,120 = 0.56 hours each at the bank."
+    - "The Practice's own page is at recursive-capitalism.com/talent-yield/."
+  model_link: {label: "recursive-capitalism.com/talent-yield/", href: "/talent-yield/"}

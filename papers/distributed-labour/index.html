@@ -1,0 +1,277 @@
+---
+layout: null
+permalink: /papers/distributed-labour/
+---
+{%- assign y = site.data.paper_workforce -%}
+{%- assign up = "../../" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="{{ y.canonical }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ y.page_title }}</title>
+<meta name="description" content="{{ y.description | escape }}">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { background:#f4f1ea; }
+body { background:#f4f1ea; color:#141414; font-family:Georgia,'Times New Roman',serif; font-size:18px; line-height:1.7; }
+a { color:#7a1f1f; }
+.topbar { border-bottom:2px solid #141414; padding:0 32px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+.topbar-name { font-size:17px; font-weight:700; letter-spacing:.5px; }
+.topbar-sub { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; color:#6b6b6b; letter-spacing:2px; text-transform:uppercase; }
+.topbar-links { display:flex; gap:24px; list-style:none; }
+.topbar-links a { color:#141414; text-decoration:none; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; }
+.topbar-links a:hover { color:#7a1f1f; }
+.paper { max-width:760px; margin:0 auto; padding:0 20px 24px; }
+.titleblock { padding:72px 0 48px; border-bottom:2px solid #141414; }
+.series { font:600 11px/1.6 'Helvetica Neue',Helvetica,Arial,sans-serif; letter-spacing:3px; text-transform:uppercase; color:#7a1f1f; margin-bottom:28px; }
+.titleblock h1 { font-size:60px; font-weight:400; line-height:1.05; letter-spacing:-1px; margin-bottom:18px; }
+.subtitle { font-size:22px; font-style:italic; color:#3a3a3a; margin-bottom:36px; }
+.meta { display:flex; gap:48px; flex-wrap:wrap; }
+.meta div { font:13px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif; }
+.meta b { display:block; font-weight:600; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#6b6b6b; margin-bottom:2px; }
+.contents { padding:32px 0; border-bottom:1px solid #c9c4b6; }
+.contents ol { list-style:none; font:14px/2 'Helvetica Neue',Helvetica,Arial,sans-serif; }
+.contents a { color:#141414; text-decoration:none; }
+.contents a:hover { color:#7a1f1f; }
+.label { font:600 11px/1 'Helvetica Neue',Helvetica,Arial,sans-serif; letter-spacing:3px; text-transform:uppercase; color:#7a1f1f; margin-bottom:10px; }
+section { padding:44px 0 4px; }
+h2 { font-size:30px; font-weight:400; line-height:1.2; margin-bottom:18px; letter-spacing:-.3px; }
+section p { margin-bottom:16px; }
+.summary { background:#ebe7dc; border-left:3px solid #7a1f1f; padding:24px 28px; margin-top:44px; }
+.summary p { margin-bottom:12px; }
+.summary p:last-child { margin-bottom:0; }
+.eq { border:1px solid #141414; background:#fbfaf6; padding:18px 22px; margin:20px 0; font-size:16px; }
+.eq p { margin-bottom:12px; }
+.eq p:last-child { margin-bottom:0; }
+.tlabel { font:600 11px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; color:#141414; margin:28px 0 8px; }
+.tablewrap { overflow-x:auto; margin-bottom:8px; }
+table.data { width:100%; border-collapse:collapse; font-size:14px; line-height:1.5; }
+table.data td, table.data th { text-align:left; padding:9px 10px 9px 0; border-bottom:1px solid #c9c4b6; vertical-align:top; }
+table.data th { font:600 10px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; color:#7a1f1f; border-bottom:2px solid #141414; }
+table.data td.src { word-break:break-all; font-size:12px; }
+table.data td.num { font-variant-numeric:tabular-nums; }
+.tnote { font:12px/1.6 'Helvetica Neue',Helvetica,Arial,sans-serif; color:#6b6b6b; margin-bottom:20px; }
+.items h3 { font-size:18px; margin:22px 0 4px; }
+.items p { margin-bottom:0; }
+.stage { border:1px solid #141414; background:#fbfaf6; padding:18px 22px; margin:14px 0; }
+.stage .n { font:600 10px/1 'Helvetica Neue',Helvetica,Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; color:#7a1f1f; }
+.stage h3 { font-size:19px; margin:6px 0 2px; }
+.stage .fee { font:12px/1.6 'Helvetica Neue',Helvetica,Arial,sans-serif; color:#6b6b6b; margin-bottom:8px; }
+.stage p { margin-bottom:0; font-size:16px; }
+.notes p { font-size:14px; color:#3a3a3a; }
+.enquiry{max-width:680px;margin:56px auto 0;padding:0 16px;font-family:Georgia,"Times New Roman",serif;color:#141414}
+.enquiry-h{font:600 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#7a1f1f;margin-bottom:12px}
+.enquiry-body{margin-bottom:20px}
+.enquiry-form label{display:block;font:13px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;margin-bottom:16px}
+.enquiry-form input,.enquiry-form textarea,.enquiry-form select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #141414;background:#fbfaf6;color:#141414;font:16px/1.5 Georgia,serif;border-radius:0}
+.enquiry-form button{background:#141414;color:#f4f1ea;border:0;padding:14px 28px;font:12px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.enquiry-form button:disabled{opacity:.6}
+.enquiry-privacy{font:12px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#6b6b6b;margin-top:10px}
+.enquiry-msg{color:#7a1f1f;margin-top:10px}
+.enquiry-done{border-left:3px solid #7a1f1f;padding:8px 14px}
+.enquiry-done a{font-weight:400}
+.enquiry-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.colophon { padding:24px 32px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#6b6b6b; text-align:center; line-height:2; border-top:1px solid #141414; margin-top:64px; }
+.colophon a { color:#6b6b6b; text-decoration:none; }
+@media (max-width:700px){ .topbar{padding:0 16px;} .topbar-links{gap:12px;} .titleblock{padding:48px 0 36px;} .titleblock h1{font-size:40px;} .subtitle{font-size:19px;} .meta{gap:24px;} .summary{padding:18px 18px;} }
+
+@page { size:A4; margin:20mm 18mm; }
+@media print {
+  html, body { background:#fff; }
+  body { font-size:10.5pt; line-height:1.5; color:#000; }
+  .topbar, .enquiry, .contents, .noprint { display:none !important; }
+  .paper { max-width:none; padding:0; }
+  .titleblock { padding:30mm 0 12mm; page-break-after:always; border-bottom:1px solid #000; }
+  .titleblock h1 { font-size:34pt; }
+  .subtitle { font-size:14pt; }
+  .summary { background:none; border-left:2px solid #000; margin-top:0; page-break-inside:avoid; }
+  section { padding-top:8mm; }
+  h2, .tlabel { page-break-after:avoid; }
+  .tablewrap, .eq, .stage, tr { page-break-inside:avoid; }
+  table.data { font-size:8.5pt; }
+  table.data td.src { font-size:7pt; }
+  a { color:#000; text-decoration:none; }
+  .colophon { border-top:1px solid #000; margin-top:10mm; padding:4mm 0 0; color:#000; text-align:left; }
+  .colophon a { color:#000; }
+  .stage, .eq { background:none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-id">
+    <div class="topbar-name">{{ y.nav.brand }}</div>
+    <div class="topbar-sub">{{ y.nav.sub }}</div>
+  </div>
+  <ul class="topbar-links">
+    {%- for l in y.nav.links %}
+    {%- if l.href == "#print" %}
+    <li><a href="#print" onclick="window.print();return false;">{{ l.label }}</a></li>
+    {%- else %}
+    <li><a href="{{ up }}{{ l.href | remove_first: "/" }}">{{ l.label }}</a></li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</nav>
+
+<article class="paper">
+
+<header class="titleblock">
+  <div class="series">{{ y.series }}</div>
+  <h1>{{ y.title }}</h1>
+  <div class="subtitle">{{ y.subtitle }}</div>
+  <div class="meta">
+    <div><b>{{ y.practice_label }}</b>{{ y.practice }}</div>
+    <div><b>{{ y.date_label }}</b>{{ y.date }}</div>
+  </div>
+</header>
+
+<nav class="contents">
+  <div class="label">{{ y.contents_label }}</div>
+  <ol>
+    {%- for c in y.contents %}
+    <li><a href="#{{ c.id }}">{{ c.label }}</a></li>
+    {%- endfor %}
+  </ol>
+</nav>
+
+<div class="summary" id="summary">
+  <div class="label">{{ y.summary.label }}</div>
+  <p>{% for s in y.summary.sentences %}{{ s }} {% endfor %}</p>
+</div>
+
+<section id="problem">
+  <div class="label">{{ y.problem.label }}</div>
+  {% for p in y.problem.paragraphs %}<p>{{ p }}</p>{% endfor %}
+  <div class="tlabel">{{ y.problem.table_label }}</div>
+  <div class="tablewrap">
+    <table class="data">
+      <tr>{% for h in y.problem.table_head %}<th>{{ h }}</th>{% endfor %}</tr>
+      {%- for r in y.problem.rows %}
+      <tr><td>{{ r[0] }}</td><td class="num">{{ r[1] }}</td><td>{{ r[2] }}</td></tr>
+      {%- endfor %}
+    </table>
+  </div>
+  <div style="height:16px"></div>
+  {% for p in y.problem.after %}<p>{{ p }}</p>{% endfor %}
+</section>
+
+<section id="method">
+  <div class="label">{{ y.method.label }}</div>
+  {% for p in y.method.paragraphs %}<p>{{ p }}</p>{% endfor %}
+  <div class="tlabel">{{ y.method.eq_label }}</div>
+  <div class="eq">{% for e in y.method.eq %}<p>{{ e }}</p>{% endfor %}</div>
+  {% for p in y.method.after_eq %}<p>{{ p }}</p>{% endfor %}
+  <div class="tlabel">{{ y.method.table_label }}</div>
+  <div class="tablewrap">
+    <table class="data">
+      <tr>{% for h in y.method.table_head %}<th>{{ h }}</th>{% endfor %}</tr>
+      {%- for r in y.method.kpis %}
+      <tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>
+      {%- endfor %}
+    </table>
+  </div>
+  <p class="tnote">{{ y.method.table_note }}</p>
+</section>
+
+<section id="findings">
+  <div class="label">{{ y.findings.label }}</div>
+  {% for p in y.findings.paragraphs %}<p>{{ p }}</p>{% endfor %}
+  <div class="tlabel">{{ y.findings.table_label }}</div>
+  <div class="tablewrap">
+    <table class="data">
+      <tr>{% for h in y.findings.table_head %}<th>{{ h }}</th>{% endfor %}</tr>
+      {%- for r in y.findings.cases %}
+      <tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </table>
+  </div>
+  <div style="height:16px"></div>
+  {% for p in y.findings.after_cases %}<p>{{ p }}</p>{% endfor %}
+  <div class="tlabel">{{ y.findings.bank_label }}</div>
+  <div class="tablewrap">
+    <table class="data">
+      <tr>{% for h in y.findings.bank_head %}<th>{{ h }}</th>{% endfor %}</tr>
+      {%- for r in y.findings.bank %}
+      <tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </table>
+  </div>
+  <div style="height:16px"></div>
+  {% for p in y.findings.after_bank %}<p>{{ p }}</p>{% endfor %}
+  <div class="tlabel">{{ y.findings.logistics_label }}</div>
+  <div class="tablewrap">
+    <table class="data">
+      <tr>{% for h in y.findings.logistics_head %}<th>{{ h }}</th>{% endfor %}</tr>
+      {%- for r in y.findings.logistics %}
+      <tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </table>
+  </div>
+  <div class="tlabel">{{ y.findings.broadcaster_label }}</div>
+  <div class="tablewrap">
+    <table class="data">
+      <tr>{% for h in y.findings.broadcaster_head %}<th>{{ h }}</th>{% endfor %}</tr>
+      {%- for r in y.findings.broadcaster %}
+      <tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </table>
+  </div>
+  <div style="height:16px"></div>
+  {% for p in y.findings.after %}<p>{{ p }}</p>{% endfor %}
+</section>
+
+<section id="implications" class="items">
+  <div class="label">{{ y.implications.label }}</div>
+  {%- for i in y.implications.items %}
+  <h3>{{ i.h }}</h3>
+  <p>{{ i.p }}</p>
+  {%- endfor %}
+  <div class="tlabel">{{ y.implications.plan_label }}</div>
+  <div class="tablewrap">
+    <table class="data">
+      <tr>{% for h in y.implications.plan_head %}<th>{{ h }}</th>{% endfor %}</tr>
+      {%- for r in y.implications.plan %}
+      <tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </table>
+  </div>
+</section>
+
+<section id="implementation">
+  <div class="label">{{ y.implementation.label }}</div>
+  {% for p in y.implementation.paragraphs %}<p>{{ p }}</p>{% endfor %}
+  {%- for s in y.implementation.stages %}
+  <div class="stage"><div class="n">{{ s.n }}</div><h3>{{ s.h }}</h3><div class="fee">{{ s.fee }}</div><p>{{ s.p }}</p></div>
+  {%- endfor %}
+  {% for p in y.implementation.after %}<p style="margin-top:16px">{{ p }}</p>{% endfor %}
+</section>
+
+<section id="appendix">
+  <div class="label">{{ y.appendix.label }}</div>
+  {% for p in y.appendix.paragraphs %}<p>{{ p }}</p>{% endfor %}
+  <div class="tlabel">{{ y.appendix.table_label }}</div>
+  <div class="tablewrap">
+    <table class="data">
+      <tr>{% for h in y.appendix.table_head %}<th>{{ h }}</th>{% endfor %}</tr>
+      {%- for r in y.appendix.instruments %}
+      <tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </table>
+  </div>
+  <div class="notes" style="margin-top:16px">
+    {% for p in y.appendix.notes %}<p>{{ p }}</p>{% endfor %}
+  </div>
+</section>
+
+</article>
+
+{% include enquiry.html %}
+<div class="colophon">
+  {% include footer.html %}
+</div>
+</body>
+</html>

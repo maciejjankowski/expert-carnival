@@ -13,3 +13,4 @@ list_label: "Papers"
 entries:
   - {source: "paper_lux_roi", href: "/papers/lux-roi/"}
   - {source: "paper_talent_yield", href: "/papers/talent-yield/"}
+  - {source: "paper_workforce", href: "/papers/distributed-labour/"}
