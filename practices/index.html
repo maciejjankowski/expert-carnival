@@ -1,0 +1,132 @@
+---
+layout: null
+permalink: /practices/
+---
+{%- assign y = site.data.practices -%}
+{%- assign up = "../" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="{{ y.canonical }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ y.page_title }}</title>
+<meta name="description" content="{{ y.description | escape }}">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { background:#f4f1ea; }
+body { background:#f4f1ea; color:#141414; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.65; }
+a { color:#7a1f1f; }
+.topbar { background:#f4f1ea; border-bottom:2px solid #141414; padding:0 32px; height:64px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
+.topbar-name { font-size:17px; font-weight:700; letter-spacing:.5px; }
+.topbar-sub { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; color:#6b6b6b; letter-spacing:2px; text-transform:uppercase; }
+.topbar-links { display:flex; gap:24px; list-style:none; }
+.topbar-links a { color:#141414; text-decoration:none; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:.3px; }
+.topbar-links a:hover { color:#7a1f1f; }
+.topbar-act { border:1px solid #141414; color:#141414; padding:8px 16px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; text-decoration:none; }
+@media (max-width:800px){ .topbar-links{display:none;} }
+.masthead { padding:88px 32px 72px; border-bottom:1px solid #141414; }
+.masthead-inner { max-width:860px; margin:0 auto; }
+.masthead-kicker { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#7a1f1f; letter-spacing:3px; text-transform:uppercase; margin-bottom:20px; display:block; }
+.masthead-title { font-size:56px; font-weight:400; line-height:1.05; margin-bottom:24px; letter-spacing:-1px; }
+.masthead-title em { font-style:italic; }
+.masthead-sub { font-size:20px; color:#3a3a3a; max-width:640px; }
+@media (max-width:700px){ .masthead-title{font-size:38px;} }
+.block { padding:64px 32px; max-width:1040px; margin:0 auto; }
+.block-full { padding:64px 32px; }
+.block-label { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#7a1f1f; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+.block-title { font-size:34px; font-weight:400; margin-bottom:28px; line-height:1.15; letter-spacing:-.3px; }
+.copy { max-width:700px; }
+.copy p { margin-bottom:18px; }
+.cols4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+@media (max-width:1000px){ .cols4{grid-template-columns:1fr 1fr;} }
+@media (max-width:600px){ .cols4{grid-template-columns:1fr;} }
+.card { background:#fbfaf6; border:1px solid #141414; padding:28px 24px; }
+.card .n { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; color:#7a1f1f; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; display:block; }
+.card h3 { font-size:19px; font-weight:700; margin-bottom:10px; }
+.card p { font-size:15px; color:#3a3a3a; }
+.tint { background:#ebe7dc; border-top:1px solid #141414; border-bottom:1px solid #141414; }
+table.data { width:100%; border-collapse:collapse; font-size:15px; }
+table.data td, table.data th { text-align:left; padding:14px 10px; border-bottom:1px solid #c9c4b6; vertical-align:top; }
+table.data th { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#7a1f1f; border-bottom:2px solid #141414; }
+table.data td.pname { font-weight:700; white-space:nowrap; }
+table.data td.pname span { display:block; font:400 10px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; color:#6b6b6b; margin-top:4px; }
+table.data td.pname a { display:block; font:400 12px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif; margin-top:6px; }
+.tablewrap { overflow-x:auto; }
+@media (max-width:700px){ .block,.block-full{padding:48px 16px;} .topbar{padding:0 16px;} .masthead{padding:56px 16px 48px;} table.data td.pname{white-space:normal;} }
+.enquiry{max-width:680px;margin:56px auto 0;padding:0 16px;font-family:Georgia,"Times New Roman",serif;color:#141414}
+.enquiry-h{font:600 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#7a1f1f;margin-bottom:12px}
+.enquiry-body{margin-bottom:20px}
+.enquiry-form label{display:block;font:13px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;margin-bottom:16px}
+.enquiry-form input,.enquiry-form textarea,.enquiry-form select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #141414;background:#fbfaf6;color:#141414;font:16px/1.5 Georgia,serif;border-radius:0}
+.enquiry-form button{background:#141414;color:#f4f1ea;border:0;padding:14px 28px;font:12px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.enquiry-form button:disabled{opacity:.6}
+.enquiry-privacy{font:12px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#6b6b6b;margin-top:10px}
+.enquiry-msg{color:#7a1f1f;margin-top:10px}
+.enquiry-done{border-left:3px solid #7a1f1f;padding:8px 14px}
+.enquiry-done a{font-weight:400}
+.enquiry-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.colophon { padding:24px 32px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; color:#6b6b6b; text-align:center; line-height:2; border-top:1px solid #141414; margin-top:64px; }
+.colophon a { color:#6b6b6b; text-decoration:none; }
+.footer-line { max-width:760px; margin:6px auto 0; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-id">
+    <div class="topbar-name">{{ y.nav.brand }}</div>
+    <div class="topbar-sub">{{ y.nav.sub }}</div>
+  </div>
+  <ul class="topbar-links">
+    {%- for l in y.nav.links %}
+    <li><a href="{% if l.href contains "#" %}{{ l.href }}{% else %}{{ up }}{{ l.href | remove_first: "/" }}{% endif %}">{{ l.label }}</a></li>
+    {%- endfor %}
+  </ul>
+  <a href="#enquiries" class="topbar-act">{{ y.nav.cta }}</a>
+</nav>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="masthead-kicker">{{ y.hero.kicker }}</span>
+    <h1 class="masthead-title">{{ y.hero.title[0] }}<br><em>{{ y.hero.title[1] }}</em></h1>
+    <div class="masthead-sub">{{ y.hero.sub }}</div>
+  </div>
+</div>
+
+<div class="block" id="practices">
+  <div class="block-label">{{ y.list.label }}</div>
+  <div class="block-title">{{ y.list.title }}</div>
+  <div class="tablewrap">
+    <table class="data">
+      <tr>{% for h in y.list.head %}<th>{{ h }}</th>{% endfor %}</tr>
+      {%- for p in y.list.items %}
+      <tr><td class="pname">{{ p.name }}<span>{{ p.no }}</span><a href="{{ up }}{{ p.href | remove_first: "/" }}">{{ p.link }}</a></td><td>{{ p.scope }}</td><td>{{ p.fee }}</td></tr>
+      {%- endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="block-full tint" id="engagement">
+  <div class="block" style="padding-top:0;padding-bottom:0">
+    <div class="block-label">{{ y.engagement.label }}</div>
+    <div class="block-title">{{ y.engagement.title }}</div>
+    <div class="cols4">
+      {%- for c in y.engagement.steps %}
+      <div class="card"><div class="n">{{ c.n }}</div><h3>{{ c.h }}</h3><p>{{ c.p }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="block" id="engage" style="padding-bottom:0">
+  <div class="block-label">{{ y.engage.label }}</div>
+  <div class="copy">{% for p in y.engage.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+</div>
+
+{% include enquiry.html %}
+<div class="colophon">
+  {% include footer.html %}
+</div>
+</body>
+</html>

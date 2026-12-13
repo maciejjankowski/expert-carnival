@@ -104,6 +104,18 @@ h3.sub { font-size:21px; font-weight:700; margin-top:36px; }
 .hours span { flex:1; text-align:center; }
 details { margin-top:28px; font-size:14px; color:#3a3a3a; }
 summary { cursor:pointer; color:#7a1f1f; }
+.enquiry{max-width:680px;margin:56px auto 0;padding:0 16px;font-family:Georgia,"Times New Roman",serif;color:#141414}
+.enquiry-h{font:600 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#7a1f1f;margin-bottom:12px}
+.enquiry-body{margin-bottom:20px}
+.enquiry-form label{display:block;font:13px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;margin-bottom:16px}
+.enquiry-form input,.enquiry-form textarea,.enquiry-form select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #141414;background:#fbfaf6;color:#141414;font:16px/1.5 Georgia,serif;border-radius:0}
+.enquiry-form button{background:#141414;color:#f4f1ea;border:0;padding:14px 28px;font:12px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.enquiry-form button:disabled{opacity:.6}
+.enquiry-privacy{font:12px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#6b6b6b;margin-top:10px}
+.enquiry-msg{color:#7a1f1f;margin-top:10px}
+.enquiry-done{border-left:3px solid #7a1f1f;padding:8px 14px}
+.enquiry-done a{font-weight:400}
+.enquiry-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 </style>
 </head>
 <body>
@@ -232,6 +244,7 @@ summary { cursor:pointer; color:#7a1f1f; }
   <div class="close-note">{{ y.cta.note }}</div>
 </div>
 
+{% include enquiry.html %}
 <div class="colophon">
   {% include footer.html %}
 </div>

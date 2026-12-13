@@ -3,9 +3,44 @@ title: "Recursive Capitalism"
 definition: "A system applied to itself until the output is the input."
 lead: "This is a register of such systems. Each entry is written as its operator would describe it."
 entries_label: "Entries"
+more_label: "Also"
+more:
+  - {label: "Papers", href: "/papers/"}
+  - {label: "Practices", href: "/practices/"}
+  - {label: "Replies", href: "/replies/"}
 entries:
   - {num: "001", title: "Talent Yield Practice", line: "Hiring, applied to itself: the applicant pool as a workforce and an audience.", href: "/talent-yield/"}
   - {num: "002", title: "Lumenomics Practice", line: "Street lighting, priced to the life it protects: the switch-off hour as a parameter, the verdict as next year's input.", href: "/lumenomics/"}
 # Standard footer, rendered on every page of the site.
 copyright: "2026 Recursive Capitalism"
 footer: "As part of our ongoing commitment to client outcomes, we do not provide services and do not accept enquiries."
+
+# Enquiry block, rendered by _includes/enquiry.html above the footer on every page.
+enquiry:
+  heading: "Enquiries"
+  body: "The Practice does not accept new clients. Enquiries are welcome."
+  fields:
+    sector: "Sector"
+    matter: "The matter, in one paragraph"
+  sectors: ["Public sector", "Financial services", "Industry", "Retail", "Technology", "Other"]
+  rule: "Enquiries must not contain personal data. Enquiries that do breach the Terms."
+  button: "Submit enquiry"
+  sending: "Submitting..."
+  confirmation: "Your enquiry has been received. Reference: {ref}."
+  replies_label: "Replies"
+  error: "The enquiry desk is closed at present."
+
+# Replies board, /replies/. The list itself is _data/replies.yml.
+replies_page:
+  title: "Replies"
+  line: "Listed by reference."
+  empty: "No replies have been issued."
+
+# Terms page, /terms/.
+terms:
+  title: "Terms"
+  label: "Terms"
+  clauses:
+    - "Enquiries must not contain personal data."
+    - "An enquiry that contains personal data breaches these Terms. Contact details found in an enquiry are removed on receipt. Server logs record connection details such as IP addresses."
+    - "Replies are published by reference only."

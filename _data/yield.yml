@@ -11,6 +11,7 @@ nav:
   sub: "Practice &nbsp;&middot;&nbsp; Recursive Capitalism, entry 001"
   links:
     - {label: "Index", href: "/"}
+    - {label: "Practices", href: "/practices/"}
     - {label: "The Premise", href: "#premise"}
     - {label: "Solutions", href: "#solutions"}
     - {label: "Candidate Review Stage", href: "#crs"}

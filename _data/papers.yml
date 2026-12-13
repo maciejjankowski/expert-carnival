@@ -1,0 +1,15 @@
+# Papers index, /papers/. Entries pull their series, title, date and abstract from the paper's own data file.
+page_title: "White Papers - Recursive Capitalism"
+description: "Recursive Capitalism White Papers."
+nav:
+  brand: "RECURSIVE CAPITALISM"
+  sub: "White Papers"
+  links:
+    - {label: "Index", href: "/"}
+    - {label: "Practices", href: "/practices/"}
+h1: "White Papers"
+lead: "Each paper sets out the method of one practice and the data it rests on."
+list_label: "Papers"
+entries:
+  - {source: "paper_lux_roi", href: "/papers/lux-roi/"}
+  - {source: "paper_talent_yield", href: "/papers/talent-yield/"}

@@ -4,3 +4,5 @@ _site/
 .DS_Store
 configs/*.local
 Gemfile.lock
+relay-data/
+METHOD.md

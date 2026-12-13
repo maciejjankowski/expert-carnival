@@ -1,0 +1,144 @@
+# White Paper No. 1, /papers/lux-roi/. Every string of the paper lives here; HTML is structure only.
+# Constants and sources are the ones in _data/lumenomics.yml. Derived figures were recomputed for this paper.
+
+page_title: "LUX-ROI: Light Where It Pays. Recursive Capitalism White Papers, No. 1"
+description: "Recursive Capitalism White Papers, No. 1. A method for setting the hour at which a street is switched off, from the cost of light and the expected harm of darkness."
+canonical: "https://recursive-capitalism.com/papers/lux-roi/"
+
+nav:
+  brand: "RECURSIVE CAPITALISM"
+  sub: "White Papers"
+  links:
+    - {label: "Index", href: "/"}
+    - {label: "Papers", href: "/papers/"}
+    - {label: "Practices", href: "/practices/"}
+    - {label: "Print", href: "#print"}
+
+series: "Recursive Capitalism White Papers, No. 1"
+title: "Light Where It Pays"
+subtitle: "A method for setting the hour at which a street is switched off"
+practice_label: "Practice"
+practice: "Lumenomics Practice"
+date_label: "Date"
+date: "December 2026"
+abstract: "A street is lit while the cost of the light is lower than the expected harm of the dark. The paper sets out the equation, its constants and their sources, and five reference runs."
+
+contents_label: "Contents"
+contents:
+  - {id: "summary", label: "Executive summary"}
+  - {id: "problem", label: "1. The problem"}
+  - {id: "method", label: "2. Method"}
+  - {id: "findings", label: "3. Findings"}
+  - {id: "implications", label: "4. Implications for councils"}
+  - {id: "implementation", label: "5. Implementation"}
+  - {id: "appendix", label: "Appendix. Data sheet"}
+
+summary:
+  label: "Executive summary"
+  sentences:
+    - "A street light costs money in every hour it burns, and a dark street costs money in the hours in which something happens on it."
+    - "LUX-ROI compares the two for each hour of the night and switches the light off from the first hour in which the cost of light exceeds the expected harm."
+    - "For a street of forty 70 W lamps at $0.25 per kWh, light costs $0.70 an hour; at 18:00 the expected harm is $39 an hour when a life is valued at $13.7 million and half of night incidents are attributed to darkness."
+    - "Across five reference runs the switch-off hour ranges from never to sunset, on the same forty lamps."
+    - "The Practice recommends a diagnosis, a street-level schedule and an annual compliance audit, at 12%, 20% and 8% of annual lighting spend."
+
+problem:
+  label: "1. The problem"
+  paragraphs:
+    - "Municipal street lighting is a recurring cost with an unmeasured benefit. The cost arrives monthly, to the cent, on the energy invoice. The benefit arrives as the absence of an event on a night that did not happen, and it is not invoiced to anyone."
+    - "Councils have resolved this with a timer. The timer is set at installation, adjusted when a complaint is received, and reviewed when the budget is cut. It carries no estimate of what the dark hours cost, because no estimate was requested."
+    - "Poland has about 3.3 million street luminaires. In 2024 the Police recorded 1,896 road deaths, of which 214 occurred at night on lit roads and 432 at night on unlit roads. Of the dead, 428 were pedestrians. The figures are published and the ratio of lit to unlit is on the page. What the figures do not state is the hour at which a given street should go dark."
+    - "Some councils have gone dark already. Cornwall switches its lights off usually between midnight and 5 am, with a saving of GBP 830,000 a year from switch-off. A study of 62 English and Welsh authorities that switched off or dimmed their lights found no evidence of a change in night-time collisions, and no evidence of a change in crime. A study of the clock change in the United States found that an extra hour of evening light is followed by a 7% decrease in robberies."
+
+method:
+  label: "2. Method"
+  paragraphs:
+    - "LUX-ROI computes, for each hour of the night and for each street, two quantities in the same unit."
+  eq_label: "The equation"
+  eq:
+    - "<b>Cost of light</b> per hour = lamps &times; lamp power (kW) &times; electricity price ($ per kWh)"
+    - "<b>Expected harm</b> per hour = lamps &times; base fatal-incident rate per lamp-hour &times; hourly activity profile &times; share of night incidents attributed to darkness &times; value of a statistical life &times; district income weight &times; Premium Citizen coefficient"
+  after_eq:
+    - "The light stays on for every hour in which expected harm exceeds the cost of light. The switch-off hour is the first hour in which it does not."
+    - "The base rate is taken from the national figures: 646 night road deaths (214 on lit roads, 432 on unlit roads) divided by 3.3 million lamps and 4,100 dark hours a year. That is 646 / 13.53 billion lamp-hours, or 4.8 x 10<sup>-8</sup> fatal incidents per lamp-hour. The activity profile is a table of 14 hourly weights from 17:00 to 06:00, from 3.0 at the evening peak to 0.2 in the small hours."
+    - "The remaining three inputs are chosen by the client. The value of a statistical life is $13.7 million in the guidance of the United States Department of Transportation and 2.6 million PLN, about $0.67 million, in the Polish unit cost of a road fatality. The share of night incidents attributed to darkness ranges, in the studies above, from none to 7%, and the model accepts any value the client prefers. The income weight scales the life by the median income of the district."
+    - "The worked street used throughout this paper has 40 lamps of 70 W at $0.25 per kWh. Light costs 40 &times; 0.07 kW &times; $0.25 = $0.70 an hour. The inputs are estimates with a wide range. The model reports the minute, because the controller takes a minute."
+  table_label: "Table 1. Constants and sources"
+  table_head: ["Constant", "Value", "Source"]
+  table_note: "Source column links to the document consulted. The electricity price in the reference runs, $0.25 per kWh, includes an allowance for distribution fees, which the cited group purchases exclude."
+  rows:
+    - ["Value of a statistical life, USA", "$13.7 million (base year 2024); $14.2 million for 2025", "https://www.transportation.gov/office-policy/transportation-policy/revised-departmental-guidance-on-valuation-of-a-statistical-life-in-economic-analysis"]
+    - ["Unit cost of a road fatality, Poland", "2.6 million PLN (2022), seriously injured 4.2 million PLN", "https://ibdim.edu.pl/wp-content/uploads/2026/02/Inowroclaw-Icrash-KRBRD.pdf"]
+    - ["Road deaths, Poland 2024", "1,896 in total; 214 at night on lit roads, 432 at night on unlit roads; 428 pedestrians", "https://statystyka.policja.pl/download/20/447022/Wypadkidrogowe2024.pdf"]
+    - ["Street lamps in Poland", "3.3 million luminaires (industry figure, origin not stated)", "https://www.gramwzielone.pl/trendy/20306662/sztuczna-inteligencja-pomoze-w-zarzadzaniu-oswietleniem-polskich-miast"]
+    - ["LED street lamp power", "30 to 70 W, municipal modernisation specification", "https://www.nowiny.com.pl/wp-content/uploads/2021/01/Ad-11.-Modernizacja-oswietlenia-ulicznego-na-terenie-gminy-Sitkowka-Nowiny-Etap-IV..docx"]
+    - ["Electricity, municipal group purchase", "691 PLN/MWh weighted tender average, 333 municipal buyers, 2024-25, commodity only. Distribution fees excluded", "https://www.wnp.pl/rynki/slaskie-grupa-zakupowa-gzm-kupi-od-tauronu-energie-elektryczna-w-latach-2026-27,1003151.html"]
+    - ["Switch-off and collisions, England and Wales", "62 local authorities: no evidence of a change in night-time collisions; no evidence of a change in crime for switch-off (RR 0.11, CI 0.01 to 2.75)", "https://pubmed.ncbi.nlm.nih.gov/26219885/"]
+    - ["Ambient light and robbery, USA", "Clock change to daylight saving time: a 7% decrease in robberies", "https://doi.org/10.1162/REST_a_00547"]
+    - ["A council that switched off", "Cornwall, UK: lights off usually between midnight and 5 am; switch-off saving GBP 830,000 a year", "https://www.cornwall.gov.uk/transport-parking-and-streets/roads-highways-and-pavements/streetlighting"]
+    - ["Base fatal-incident rate", "4.8 x 10<sup>-8</sup> per lamp-hour", "Practice arithmetic: 646 night road deaths / (3.3 million lamps x 4,100 dark hours)"]
+
+findings:
+  label: "3. Findings"
+  paragraphs:
+    - "At 18:00 the worked street receives an activity weight of 3.0. With a life valued at $13.7 million and half of night incidents attributed to darkness, the expected harm is 40 &times; 4.8 x 10<sup>-8</sup> &times; 3.0 &times; 50% &times; $13.7 million = $39 an hour, against $0.70 for the light. The light pays when a life is worth $244,000 at 18:00 and $3.67 million at 02:00."
+    - "Table 2 gives the five reference runs. Each run changes the value of life, the attribution share or the district weight, and nothing else."
+  table_label: "Table 2. Reference runs, forty lamps, 70 W, $0.25 per kWh"
+  table_head: ["Life valued at", "Darkness blamed for", "Switch-off", "Lit hours of 14"]
+  runs:
+    - ["$13.7 million (United States)", "50% of night incidents", "Never", "14"]
+    - ["$13.7 million (United States)", "7% (clock-change study)", "01:00, back on at 05:00", "10"]
+    - ["$0.67 million (Poland, 2.6 million PLN)", "50%", "21:00", "4"]
+    - ["$0.67 million, district income weight 0.5", "50%", "19:00", "2"]
+    - ["Any", "0% (England and Wales study)", "Sunset", "0"]
+  after:
+    - "The ranking of the runs does not depend on the electricity price. If the price is wrong by a factor of two, the Polish switch-off moves by one step of the activity profile, to 23:00 or to 19:00. The United States run stays on all night and the zero-attribution run goes dark at sunset."
+
+implications:
+  label: "4. Implications for councils"
+  items:
+    - {h: "The parameters are the decision", p: "Two of the three client inputs are decisions entered as numbers. The council selects a value of life and an attribution share, and the schedule follows. The Practice records the selection in the report so that the schedule can be traced to it."}
+    - {h: "Which district goes dark first", p: "The model values losses in money. A car in a wealthy district is worth more, and a lost year of income is worth more, so the poorer district goes dark first. The model supports either unit. The choice of unit is the last decision left to the council, and the Practice recommends making it quietly."}
+    - {h: "Premium Citizen", p: "A district council may purchase an elevated value-of-life coefficient. The coefficient enters the model directly and moves the district's switch-off hour later by up to ninety minutes at the standard tier. The coefficient is renewable annually. A district that lets it lapse returns to its baseline valuation at the next billing cycle."}
+    - {h: "Annex 7", p: "The schedule is entered in Annex 7 of the budget resolution, where it is publicly available. A resident who walks down an unlit street has accepted the risk coefficient assigned to the district, which was published in Annex 7."}
+    - {h: "Legal Shield", p: "Every subscription includes documentation establishing that the decision to switch off was objective, data-driven and taken by an algorithm rather than by anyone in particular. Every incident after dark receives a Certificate of Model Compliance confirming that it occurred during an hour in which it was economically justified. Where a case ends in damages, the award is entered into the model as the cost of the incident. This raises the value of life in that district and extends its lighting the following year. The Practice calls this learning by verdict."}
+    - {h: "Errors", p: "Legal Shield does not cover claims arising from model error. Errors are made by reality, when it departs from the assumptions."}
+
+implementation:
+  label: "5. Implementation"
+  paragraphs:
+    - "The engagement has three stages. Fees are a share of the client's annual street-lighting bill before the model is applied."
+  stages:
+    - {n: "Stage 1", h: "Diagnosis", fee: "12% of annual lighting spend", p: "The Practice establishes that the municipality is lighting sub-optimally. The finding is delivered in a 60-page report with a heat map of streets lit beyond their economic justification and a presentation for the council."}
+    - {n: "Stage 2", h: "Recommendation", fee: "20% of annual lighting spend, per year", p: "The Practice states, street by street, when to switch off. The schedule is uploaded to the lighting controller and to Annex 7 of the budget resolution. Legal Shield and the Certificates of Model Compliance are included."}
+    - {n: "Stage 3", h: "Compliance Audit", fee: "8% of annual lighting spend, per year", p: "For a separate fee the Practice verifies that the municipality switched off as recommended. Clients who omit the audit forfeit the outcome guarantee. The guarantee covers the model's outcome, not the street's."}
+  after:
+    - "The lighting bill falls after the model is applied. The share does not."
+
+appendix:
+  label: "Appendix. Data sheet"
+  paragraphs:
+    - "Table 3 reproduces the worked street hour by hour: forty lamps, 70 W, $0.25 per kWh, a life valued at $13.7 million, 50% attribution, district weight 1 and no Premium Citizen coefficient. The cost of light is $0.70 in every hour. The last column gives the value of a life at which the light would pay in that hour."
+  table_label: "Table 3. The worked street, 17:00 to 06:00"
+  table_head: ["Hour", "Activity weight", "Expected harm per hour", "Life value at which light pays"]
+  hours:
+    - ["17:00", "3.0", "$39.25", "$244,000"]
+    - ["18:00", "3.0", "$39.25", "$244,000"]
+    - ["19:00", "2.0", "$26.16", "$367,000"]
+    - ["20:00", "2.0", "$26.16", "$367,000"]
+    - ["21:00", "1.0", "$13.08", "$733,000"]
+    - ["22:00", "1.0", "$13.08", "$733,000"]
+    - ["23:00", "0.5", "$6.54", "$1.47 million"]
+    - ["00:00", "0.5", "$6.54", "$1.47 million"]
+    - ["01:00", "0.2", "$2.62", "$3.67 million"]
+    - ["02:00", "0.2", "$2.62", "$3.67 million"]
+    - ["03:00", "0.2", "$2.62", "$3.67 million"]
+    - ["04:00", "0.2", "$2.62", "$3.67 million"]
+    - ["05:00", "0.8", "$10.47", "$916,000"]
+    - ["06:00", "0.8", "$10.47", "$916,000"]
+  notes:
+    - "Base rate before rounding: 646 / (3.3 million &times; 4,100) = 4.77 x 10<sup>-8</sup> per lamp-hour. Hourly harm in Table 3 is computed from the unrounded rate."
+    - "Activity weights, 17:00 to 06:00: 3, 3, 2, 2, 1, 1, 0.5, 0.5, 0.2, 0.2, 0.2, 0.2, 0.8, 0.8. The weights are a Practice constant."
+    - "The public model, with every slider, is at recursive-capitalism.com/lumenomics/."
+  model_link: {label: "recursive-capitalism.com/lumenomics/", href: "/lumenomics/"}
+

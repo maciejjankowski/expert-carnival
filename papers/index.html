@@ -1,0 +1,67 @@
+---
+layout: null
+permalink: /papers/
+---
+{%- assign y = site.data.papers -%}
+{%- assign up = "../" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ y.page_title }}</title>
+<meta name="description" content="{{ y.description | escape }}">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { background:#f4f1ea; }
+body { background:#f4f1ea; color:#141414; font-family:Georgia,'Times New Roman',serif; font-size:18px; line-height:1.7; }
+a { color:#7a1f1f; }
+.topbar { border-bottom:2px solid #141414; padding:0 32px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+.topbar-name { font-size:17px; font-weight:700; letter-spacing:.5px; }
+.topbar-sub { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:10px; color:#6b6b6b; letter-spacing:2px; text-transform:uppercase; }
+.topbar-links { display:flex; gap:24px; list-style:none; }
+.topbar-links a { color:#141414; text-decoration:none; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; }
+.topbar-links a:hover { color:#7a1f1f; }
+main { max-width:680px; margin:0 auto; padding:80px 16px 24px; }
+h1 { font-size:40px; line-height:1.15; margin-bottom:20px; letter-spacing:-.5px; font-weight:400; }
+.lead { color:#555; margin-bottom:48px; }
+.label { font:600 11px/1 'Helvetica Neue',Helvetica,Arial,sans-serif; letter-spacing:4px; text-transform:uppercase; color:#7a1f1f; margin-bottom:12px; }
+ol { list-style:none; border-top:1px solid #c9c4b6; }
+li { border-bottom:1px solid #c9c4b6; padding:22px 0; }
+.series { font:600 11px/1.6 'Helvetica Neue',Helvetica,Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; color:#6b6b6b; }
+li a { font-size:24px; font-weight:700; text-decoration:none; display:block; margin:4px 0; }
+li a:hover { text-decoration:underline; }
+li p { color:#555; font-size:16px; }
+.date { font:12px/1.8 'Helvetica Neue',Helvetica,Arial,sans-serif; color:#6b6b6b; margin-top:6px; }
+footer { margin:64px auto 0; max-width:680px; padding:0 16px 48px; font:12px/1.8 'Helvetica Neue',Helvetica,Arial,sans-serif; color:#888; }
+footer a { font-weight:400; color:#888; text-decoration:none; }
+.footer-line { margin-top:6px; }
+@media (max-width:700px){ .topbar{padding:0 16px;} main{padding-top:48px;} h1{font-size:32px;} .topbar-links{gap:14px;} }
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-id">
+    <div class="topbar-name">{{ y.nav.brand }}</div>
+    <div class="topbar-sub">{{ y.nav.sub }}</div>
+  </div>
+  <ul class="topbar-links">
+    {%- for l in y.nav.links %}
+    <li><a href="{{ up }}{{ l.href | remove_first: "/" }}">{{ l.label }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+<main>
+  <h1>{{ y.h1 }}</h1>
+  <p class="lead">{{ y.lead }}</p>
+  <div class="label">{{ y.list_label }}</div>
+  <ol>
+    {%- for e in y.entries %}
+    {%- assign p = site.data[e.source] %}
+    <li><div class="series">{{ p.series }}</div><a href="{{ up }}{{ e.href | remove_first: "/" }}">{{ p.title }}</a><p>{{ p.abstract }}</p><div class="date">{{ p.date }}</div></li>
+    {%- endfor %}
+  </ol>
+</main>
+<footer>{% include footer.html %}</footer>
+</body>
+</html>

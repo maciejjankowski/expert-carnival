@@ -25,9 +25,23 @@ a{color:#7a1f1f;font-weight:700;text-decoration:none}
 a:hover{text-decoration:underline}
 li p{color:#555;font-size:16px}
 footer a{font-weight:400}
+.more{margin-top:40px}
+.morelinks{font-size:16px}
 .footer-line{margin-top:6px}
 footer{margin-top:72px;font:12px/1.8 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#888}
 @media(max-width:600px){main{padding-top:56px}h1{font-size:32px}}
+.enquiry{max-width:680px;margin:56px auto 0;padding:0;font-family:Georgia,"Times New Roman",serif;color:#141414}
+.enquiry-h{font:600 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#7a1f1f;margin-bottom:12px}
+.enquiry-body{margin-bottom:20px}
+.enquiry-form label{display:block;font:13px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;margin-bottom:16px}
+.enquiry-form input,.enquiry-form textarea,.enquiry-form select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #141414;background:#fbfaf6;color:#141414;font:16px/1.5 Georgia,serif;border-radius:0}
+.enquiry-form button{background:#141414;color:#f4f1ea;border:0;padding:14px 28px;font:12px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.enquiry-form button:disabled{opacity:.6}
+.enquiry-privacy{font:12px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#6b6b6b;margin-top:10px}
+.enquiry-msg{color:#7a1f1f;margin-top:10px}
+.enquiry-done{border-left:3px solid #7a1f1f;padding:8px 14px}
+.enquiry-done a{font-weight:400}
+.enquiry-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 </style>
 </head>
 <body>
@@ -41,6 +55,9 @@ footer{margin-top:72px;font:12px/1.8 'Helvetica Neue',Helvetica,Arial,sans-serif
     <li><span class="no">{{ e.num }}</span><div><a href="{{ e.href }}">{{ e.title }}</a><p>{{ e.line }}</p></div></li>
     {%- endfor %}
   </ol>
+  <div class="label more">{{ s.more_label }}</div>
+  <p class="morelinks">{% for m in s.more %}<a href="{{ m.href | remove_first: "/" }}">{{ m.label }}</a>{% unless forloop.last %} &nbsp;&middot;&nbsp; {% endunless %}{% endfor %}</p>
+  {% include enquiry.html %}
   <footer>{% include footer.html %}</footer>
 </main>
 </body>

@@ -1,0 +1,49 @@
+---
+layout: null
+permalink: /replies/
+---
+{%- assign s = site.data.site -%}
+{%- assign r = s.replies_page -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ r.title }} - {{ s.title }}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f4f1ea;color:#141414;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7}
+main{max-width:680px;margin:0 auto;padding:96px 16px 64px}
+h1{font-size:40px;line-height:1.15;margin-bottom:24px;letter-spacing:-.5px}
+.lead{color:#555;margin-bottom:40px}
+a{color:#7a1f1f;font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+footer{margin-top:72px;font:12px/1.8 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#888}
+footer a{font-weight:400}
+.footer-line{margin-top:6px}
+@media(max-width:600px){main{padding-top:56px}h1{font-size:32px}}
+ol{list-style:none;border-top:1px solid #e8e8e8}
+li{border-bottom:1px solid #e8e8e8;padding:20px 0}
+.ref{font:600 14px/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}
+.date{font:13px/1.6 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#888;margin-left:12px}
+li p{margin-top:6px}
+.empty{color:#555}
+</style>
+</head>
+<body>
+<main>
+  <h1>{{ r.title }}</h1>
+  <p class="lead">{{ r.line }}</p>
+  {%- if site.data.replies.size > 0 %}
+  <ol>
+    {%- for x in site.data.replies %}
+    <li><span class="ref">{{ x.ref }}</span><span class="date">{{ x.date }}</span><p>{{ x.reply }}</p></li>
+    {%- endfor %}
+  </ol>
+  {%- else %}
+  <p class="empty">{{ r.empty }}</p>
+  {%- endif %}
+  <footer>{% include footer.html %}</footer>
+</main>
+</body>
+</html>

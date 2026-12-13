@@ -1,4 +1,7 @@
 {%- assign s = site.data.site -%}
-<div><a href="/">{{ s.title }}</a></div>
+{%- assign depth = page.url | split: "/" | size -%}
+{%- if depth == 0 -%}{%- assign root = "" -%}{%- elsif depth == 2 -%}{%- assign root = "../" -%}{%- else -%}{%- assign root = "../../" -%}{%- endif -%}
+<div><a href="{{ root }}">{{ s.title }}</a></div>
 <div>&copy; {{ s.copyright }}</div>
 <div class="footer-line">{{ s.footer }}</div>
+<div class="footer-line"><a href="{{ root }}terms/">{{ s.terms.label }}</a></div>

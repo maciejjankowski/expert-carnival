@@ -13,6 +13,7 @@ nav:
   sub: "Practice &nbsp;&middot;&nbsp; Recursive Capitalism, entry 002"
   links:
     - {label: "Index", href: "/"}
+    - {label: "Practices", href: "/practices/"}
     - {label: "The Model", href: "#model"}
     - {label: "Implementation", href: "#stages"}
     - {label: "Premium Citizen", href: "#premium"}
@@ -78,10 +79,10 @@ model:
     - ["Road deaths, Poland 2024", "1,896 in total; 214 at night on lit roads, 432 at night on unlit roads; 428 pedestrians", "https://statystyka.policja.pl/download/20/447022/Wypadkidrogowe2024.pdf"]
     - ["Street lamps in Poland", "3.3 million luminaires (industry figure, origin not stated)", "https://www.gramwzielone.pl/trendy/20306662/sztuczna-inteligencja-pomoze-w-zarzadzaniu-oswietleniem-polskich-miast"]
     - ["LED street lamp power", "30 to 70 W, municipal modernisation specification", "https://www.nowiny.com.pl/wp-content/uploads/2021/01/Ad-11.-Modernizacja-oswietlenia-ulicznego-na-terenie-gminy-Sitkowka-Nowiny-Etap-IV..docx"]
-    - ["Electricity, municipal group purchase", "0.691 PLN/kWh commodity only (GZM 2024-25); under 0.50 PLN/kWh (Krakow 2025). Distribution fees excluded; the slider default of $0.25 includes an allowance for them", "https://www.wnp.pl/rynki/slaskie-grupa-zakupowa-gzm-kupi-od-tauronu-energie-elektryczna-w-latach-2026-27,1003151.html"]
+    - ["Electricity, municipal group purchase", "691 PLN/MWh weighted tender average, 333 municipal buyers, 2024-25, commodity only. Distribution fees excluded; the slider default of $0.25 includes an allowance for them", "https://www.wnp.pl/rynki/slaskie-grupa-zakupowa-gzm-kupi-od-tauronu-energie-elektryczna-w-latach-2026-27,1003151.html"]
     - ["Switch-off and collisions, England and Wales", "62 local authorities: no evidence of a change in night-time collisions; no evidence of a change in crime for switch-off (RR 0.11, CI 0.01 to 2.75)", "https://pubmed.ncbi.nlm.nih.gov/26219885/"]
     - ["Ambient light and robbery, USA", "Clock change to daylight saving time: a 7% decrease in robberies", "https://doi.org/10.1162/REST_a_00547"]
-    - ["A council that switched off", "Cornwall, UK: lights off usually between midnight and 5 am; projected saving GBP 680,000 a year", "https://www.cornwall.gov.uk/transport-parking-and-streets/roads-highways-and-pavements/streetlighting"]
+    - ["A council that switched off", "Cornwall, UK: lights off usually between midnight and 5 am; switch-off saving GBP 830,000 a year", "https://www.cornwall.gov.uk/transport-parking-and-streets/roads-highways-and-pavements/streetlighting"]
   base_rate_note: "our arithmetic: 646 night road deaths / (3.3 million lamps x 4100 dark hours)"
 
 stages:

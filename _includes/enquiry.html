@@ -1,0 +1,43 @@
+{%- assign q = site.data.site.enquiry -%}
+{%- assign depth = page.url | split: "/" | size -%}
+{%- if depth == 0 -%}{%- assign root = "" -%}{%- elsif depth == 2 -%}{%- assign root = "../" -%}{%- else -%}{%- assign root = "../../" -%}{%- endif -%}
+<section class="enquiry" id="enquiries">
+  <h2 class="enquiry-h">{{ q.heading }}</h2>
+  <p class="enquiry-body">{{ q.body }}</p>
+  <form class="enquiry-form" method="post" action="{{ root }}enquiry.php" data-sending="{{ q.sending | escape }}" data-error="{{ q.error | escape }}">
+    <label>{{ q.fields.sector }}<select name="sector" required>
+      {%- for s in q.sectors %}
+      <option>{{ s }}</option>
+      {%- endfor %}
+    </select></label>
+    <label>{{ q.fields.matter }}<textarea name="matter" rows="5" required maxlength="2000"></textarea></label>
+    <p class="enquiry-privacy">{{ q.rule }}</p>
+    <div class="enquiry-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="page" value="{{ page.url }}">
+    <input type="hidden" name="t" value="">
+    <button type="submit">{{ q.button }}</button>
+    <p class="enquiry-msg" role="status" hidden></p>
+  </form>
+  <p class="enquiry-done" role="status" hidden data-template="{{ q.confirmation | escape }}"><span class="enquiry-done-text"></span><br><a href="{{ root }}replies/">{{ q.replies_label }}</a></p>
+</section>
+<script>
+(function(){
+  var f=document.querySelector('.enquiry-form'); if(!f) return;
+  f.t.value=Math.floor(Date.now()/1000);
+  var m=f.querySelector('.enquiry-msg'), b=f.querySelector('button'), label=b.textContent;
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); b.disabled=true; b.textContent=f.dataset.sending; m.hidden=true;
+    fetch(f.action,{method:'POST',body:new URLSearchParams(new FormData(f)),headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j&&j.ok){
+          var d=document.querySelector('.enquiry-done');
+          d.querySelector('.enquiry-done-text').textContent=d.dataset.template.replace('{ref}',j.ref||'');
+          f.hidden=true;d.hidden=false;
+        }
+        else{throw 0;}
+      })
+      .catch(function(){m.textContent=f.dataset.error;m.hidden=false;b.disabled=false;b.textContent=label;});
+  });
+})();
+</script>

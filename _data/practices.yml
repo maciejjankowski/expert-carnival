@@ -1,0 +1,51 @@
+# Offer page, /practices/. Fees are those in _data/yield.yml and _data/lumenomics.yml.
+page_title: "Practices - Recursive Capitalism"
+description: "The practices of Recursive Capitalism: Talent Yield and Lumenomics. Scope, fee basis and how an engagement runs."
+canonical: "https://recursive-capitalism.com/practices/"
+
+nav:
+  brand: "RECURSIVE CAPITALISM"
+  sub: "Practices"
+  links:
+    - {label: "Index", href: "/"}
+    - {label: "Papers", href: "/papers/"}
+    - {label: "Engagement", href: "#engagement"}
+    - {label: "How to engage", href: "#enquiries"}
+  cta: "Enquire"
+
+hero:
+  kicker: "Recursive Capitalism"
+  title: ["The Practices", "of the House"]
+  sub: "Two practices, each applying a system to itself until the output is the input. Scope, fee basis and the order of work are set out below."
+
+list:
+  label: "The offering"
+  title: "Two practices"
+  head: ["Practice", "Scope", "Fee basis"]
+  items:
+    - name: "Talent Yield Practice"
+      no: "Entry 001"
+      href: "/talent-yield/"
+      link: "Read the Practice"
+      scope: "Four solutions that turn an applicant pool into a revenue line and a workforce, without changing a word of the recruitment policy."
+      fee: "Yield Assessment: fixed fee per requisition. Candidate Review Stage: per merged review unit, or annual licence. Candidate Yield Programme: 30% of Programme revenue. Service Desk and Sprint: per seat, per assessed candidate."
+    - name: "Lumenomics Practice"
+      no: "Entry 002"
+      href: "/lumenomics/"
+      link: "Read the Practice"
+      scope: "LUX-ROI: a switch-off hour for every street, from the cost of light and the expected harm of the dark."
+      fee: "Diagnosis: 12% of annual lighting spend. Recommendation: 20% of annual lighting spend, per year. Compliance Audit: 8% of annual lighting spend, per year. Premium Citizen: from 2x, per district, per year."
+
+engagement:
+  label: "Engagement model"
+  title: "Four steps"
+  steps:
+    - {n: "Step 1", h: "Assessment", p: "The Practice establishes that the client is operating sub-optimally. Talent Yield calls this the Yield Assessment and Lumenomics calls it the Diagnosis."}
+    - {n: "Step 2", h: "Recommendation", p: "The finding is converted into a written scope. For Talent Yield, the solutions and revenue instruments selected. For Lumenomics, a switch-off hour for each street."}
+    - {n: "Step 3", h: "Implementation", p: "The client implements the recommendation under the client's existing contracts and policies. Talent Yield runs the Assessment Week, the pipeline stage, the service desk or the sprint. Lumenomics uploads the schedule to the lighting controller and to Annex 7 of the budget resolution."}
+    - {n: "Step 4", h: "Review", p: "The Practice reports the result in the client's own figures. At Lumenomics this step is the Compliance Audit, charged separately, and the outcome guarantee depends on it. At Talent Yield it is the review in the twelve-month plan."}
+
+engage:
+  label: "How to engage"
+  paragraphs:
+    - "State the organisation, the role of the person writing and the matter in one paragraph. The form below is the only channel."
